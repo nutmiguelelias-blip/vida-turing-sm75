@@ -1,0 +1,218 @@
+{
+  "repo_id": "Qwen/Qwen4-35B-A3B",
+  "full_model_bytes": 113646523896.0,
+  "total_range_downloaded_mib": 130.0,
+  "fraction_of_model_downloaded_pct": 0.1199,
+  "guard": {
+    "mode": "streaming_guarded",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_mib": 4095.69,
+    "nvidia_smi_free_mib": 1285,
+    "nvidia_smi_used_mib": 2651,
+    "power_draw_w": 43.03,
+    "temperature_c": 74,
+    "pid_24432_active": true,
+    "per_process_fraction": 0.18,
+    "vram_cap_mib": 737.22
+  },
+  "vram_after": {
+    "torch_allocated_mib": 8.16,
+    "torch_max_allocated_mib": 299.73,
+    "torch_reserved_mib": 22.0,
+    "torch_max_reserved_mib": 430.0,
+    "nvidia_smi_free_mib": 1156,
+    "nvidia_smi_used_mib": 2780,
+    "power_draw_w": 50.45,
+    "temperature_c": 73
+  },
+  "layers": [
+    {
+      "label": "linear_attn_qkv",
+      "tensor_key": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+      "full_shape": [
+        8192,
+        2048
+      ],
+      "sampled_shape": [
+        8192,
+        2048
+      ],
+      "range_downloaded_mib": 32.0,
+      "download_s": 2.89,
+      "vida_bpw": 3.2266,
+      "vida_bytes": 6766592,
+      "vida_rank": 4,
+      "rtn_group_size": 64,
+      "rtn_bpw": 3.25,
+      "rtn_bytes": 6815744,
+      "weight_mse_vida": 3.9902894059196115e-05,
+      "weight_mse_rtn": 6.570611731149256e-05,
+      "weight_mse_gain_x": 1.647,
+      "func_mse_vida": 0.08278895914554596,
+      "func_mse_rtn": 0.13679832220077515,
+      "func_mse_gain_x": 1.652,
+      "cosine_vida": 0.972478,
+      "cosine_rtn": 0.957715,
+      "sm75_dequant_gemv_b1_ms": 0.572,
+      "cpu_avx2_dequant_ms": 65.91
+    },
+    {
+      "label": "linear_attn_out",
+      "tensor_key": "model.language_model.layers.0.linear_attn.out_proj.weight",
+      "full_shape": [
+        2048,
+        4096
+      ],
+      "sampled_shape": [
+        2048,
+        4096
+      ],
+      "range_downloaded_mib": 16.0,
+      "download_s": 3.2,
+      "vida_bpw": 3.2344,
+      "vida_bytes": 3391488,
+      "vida_rank": 4,
+      "rtn_group_size": 64,
+      "rtn_bpw": 3.25,
+      "rtn_bytes": 3407872,
+      "weight_mse_vida": 4.2207153455819935e-05,
+      "weight_mse_rtn": 5.916300870012492e-05,
+      "weight_mse_gain_x": 1.402,
+      "func_mse_vida": 0.17406633496284485,
+      "func_mse_rtn": 0.2451968789100647,
+      "func_mse_gain_x": 1.409,
+      "cosine_vida": 0.963253,
+      "cosine_rtn": 0.952057,
+      "sm75_dequant_gemv_b1_ms": 0.346,
+      "cpu_avx2_dequant_ms": 22.78
+    },
+    {
+      "label": "shared_expert_gate",
+      "tensor_key": "model.language_model.layers.0.mlp.shared_expert.gate_proj.weight",
+      "full_shape": [
+        512,
+        2048
+      ],
+      "sampled_shape": [
+        512,
+        2048
+      ],
+      "range_downloaded_mib": 2.0,
+      "download_s": 1.15,
+      "vida_bpw": 3.1875,
+      "vida_bytes": 417792,
+      "vida_rank": 0,
+      "rtn_group_size": 64,
+      "rtn_bpw": 3.25,
+      "rtn_bytes": 425984,
+      "weight_mse_vida": 3.9073573134373873e-05,
+      "weight_mse_rtn": 5.0610266043804586e-05,
+      "weight_mse_gain_x": 1.295,
+      "func_mse_vida": 0.08269521594047546,
+      "func_mse_rtn": 0.10276217013597488,
+      "func_mse_gain_x": 1.243,
+      "cosine_vida": 0.945183,
+      "cosine_rtn": 0.935855,
+      "sm75_dequant_gemv_b1_ms": 0.173,
+      "cpu_avx2_dequant_ms": 4.17
+    },
+    {
+      "label": "full_attn_q",
+      "tensor_key": "model.language_model.layers.3.self_attn.q_proj.weight",
+      "full_shape": [
+        8192,
+        2048
+      ],
+      "sampled_shape": [
+        8192,
+        2048
+      ],
+      "range_downloaded_mib": 32.0,
+      "download_s": 2.98,
+      "vida_bpw": 3.2266,
+      "vida_bytes": 6766592,
+      "vida_rank": 4,
+      "rtn_group_size": 64,
+      "rtn_bpw": 3.25,
+      "rtn_bytes": 6815744,
+      "weight_mse_vida": 3.030927837244235e-05,
+      "weight_mse_rtn": 4.956448174198158e-05,
+      "weight_mse_gain_x": 1.635,
+      "func_mse_vida": 0.06349574029445648,
+      "func_mse_rtn": 0.10260021686553955,
+      "func_mse_gain_x": 1.616,
+      "cosine_vida": 0.975933,
+      "cosine_rtn": 0.963452,
+      "sm75_dequant_gemv_b1_ms": 0.545,
+      "cpu_avx2_dequant_ms": 41.4
+    },
+    {
+      "label": "moe_experts_gate_up_8",
+      "tensor_key": "model.language_model.layers.0.mlp.experts.gate_up_proj",
+      "full_shape": [
+        256,
+        1024,
+        2048
+      ],
+      "sampled_shape": [
+        8,
+        1024,
+        2048
+      ],
+      "range_downloaded_mib": 32.0,
+      "download_s": 2.6,
+      "vida_bpw": 3.2266,
+      "vida_bytes": 6766592,
+      "vida_rank": 4,
+      "rtn_group_size": 64,
+      "rtn_bpw": 3.25,
+      "rtn_bytes": 6815744,
+      "weight_mse_vida": 2.7525884433998726e-05,
+      "weight_mse_rtn": 4.3963555071968585e-05,
+      "weight_mse_gain_x": 1.597,
+      "func_mse_vida": 0.057115472853183746,
+      "func_mse_rtn": 0.0911993458867073,
+      "func_mse_gain_x": 1.597,
+      "cosine_vida": 0.982089,
+      "cosine_rtn": 0.972785,
+      "sm75_dequant_gemv_b1_ms": 0.583,
+      "cpu_avx2_dequant_ms": 66.01
+    },
+    {
+      "label": "moe_experts_down_8",
+      "tensor_key": "model.language_model.layers.0.mlp.experts.down_proj",
+      "full_shape": [
+        256,
+        2048,
+        512
+      ],
+      "sampled_shape": [
+        8,
+        2048,
+        512
+      ],
+      "range_downloaded_mib": 16.0,
+      "download_s": 1.86,
+      "vida_bpw": 3.1875,
+      "vida_bytes": 3342336,
+      "vida_rank": 0,
+      "rtn_group_size": 64,
+      "rtn_bpw": 3.25,
+      "rtn_bytes": 3407872,
+      "weight_mse_vida": 2.444697020109743e-05,
+      "weight_mse_rtn": 3.638069028966129e-05,
+      "weight_mse_gain_x": 1.488,
+      "func_mse_vida": 0.012866845354437828,
+      "func_mse_rtn": 0.019030747935175896,
+      "func_mse_gain_x": 1.479,
+      "cosine_vida": 0.982198,
+      "cosine_rtn": 0.974863,
+      "sm75_dequant_gemv_b1_ms": 0.322,
+      "cpu_avx2_dequant_ms": 24.49
+    }
+  ]
+}

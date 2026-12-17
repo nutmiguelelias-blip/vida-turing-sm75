@@ -1,0 +1,187 @@
+{
+  "guard": {
+    "mode": "streaming_guarded",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_mib": 4095.69,
+    "nvidia_smi_free_mib": 1242,
+    "nvidia_smi_used_mib": 2694,
+    "power_draw_w": 50.0,
+    "temperature_c": 73,
+    "pid_24432_active": false,
+    "per_process_fraction": 0.18,
+    "vram_cap_mib": 737.22
+  },
+  "geomean_v3_r0_vs_rtn_x": 2.165,
+  "geomean_v3_r0_vs_v1_x": 1.423,
+  "geomean_r4_vs_r0_x": 1.017,
+  "layers": [
+    {
+      "label": "L0_linear_in_proj_qkv",
+      "shape": [
+        8192,
+        2560
+      ],
+      "bpw_rtn": 3.25,
+      "bpw_v1": 3.2203,
+      "bpw_v3_r0": 3.2031,
+      "bpw_v3_r4": 3.2359,
+      "func_mse_rtn": 0.02317994087934494,
+      "func_mse_v1": 0.015459900721907616,
+      "func_mse_v3_r0": 0.01007198728621006,
+      "func_mse_v3_r4": 0.009894422255456448,
+      "gain_v3_r0_vs_rtn_x": 2.301,
+      "gain_v3_r0_vs_v1_x": 1.535,
+      "gain_v3_r4_vs_v1_x": 1.562,
+      "gain_r4_vs_r0_x": 1.018,
+      "cos_v3_r0": 0.988783,
+      "cos_v3_r4": 0.988984,
+      "compress_r0_s": 8.083
+    },
+    {
+      "label": "L0_linear_out_proj",
+      "shape": [
+        2560,
+        4096
+      ],
+      "bpw_rtn": 3.25,
+      "bpw_v1": 3.2281,
+      "bpw_v3_r0": 3.2031,
+      "bpw_v3_r4": 3.2437,
+      "func_mse_rtn": 0.03089164011180401,
+      "func_mse_v1": 0.02001062221825123,
+      "func_mse_v3_r0": 0.013696493580937386,
+      "func_mse_v3_r4": 0.013206462375819683,
+      "gain_v3_r0_vs_rtn_x": 2.255,
+      "gain_v3_r0_vs_v1_x": 1.461,
+      "gain_v3_r4_vs_v1_x": 1.515,
+      "gain_r4_vs_r0_x": 1.037,
+      "cos_v3_r0": 0.988282,
+      "cos_v3_r4": 0.988704,
+      "compress_r0_s": 3.024
+    },
+    {
+      "label": "L0_mlp_gate_proj",
+      "shape": [
+        9216,
+        2560
+      ],
+      "bpw_rtn": 3.25,
+      "bpw_v1": 3.2194,
+      "bpw_v3_r0": 3.2031,
+      "bpw_v3_r4": 3.2351,
+      "func_mse_rtn": 0.009818159975111485,
+      "func_mse_v1": 0.006510949227958918,
+      "func_mse_v3_r0": 0.0047477544285357,
+      "func_mse_v3_r4": 0.004694676958024502,
+      "gain_v3_r0_vs_rtn_x": 2.068,
+      "gain_v3_r0_vs_v1_x": 1.371,
+      "gain_v3_r4_vs_v1_x": 1.387,
+      "gain_r4_vs_r0_x": 1.011,
+      "cos_v3_r0": 0.988495,
+      "cos_v3_r4": 0.988624,
+      "compress_r0_s": 6.57
+    },
+    {
+      "label": "L0_mlp_down_proj",
+      "shape": [
+        2560,
+        9216
+      ],
+      "bpw_rtn": 3.25,
+      "bpw_v1": 3.2194,
+      "bpw_v3_r0": 3.2031,
+      "bpw_v3_r4": 3.2351,
+      "func_mse_rtn": 0.03198977932333946,
+      "func_mse_v1": 0.020392928272485733,
+      "func_mse_v3_r0": 0.015127471648156643,
+      "func_mse_v3_r4": 0.014993605203926563,
+      "gain_v3_r0_vs_rtn_x": 2.115,
+      "gain_v3_r0_vs_v1_x": 1.348,
+      "gain_v3_r4_vs_v1_x": 1.36,
+      "gain_r4_vs_r0_x": 1.009,
+      "cos_v3_r0": 0.988615,
+      "cos_v3_r4": 0.988716,
+      "compress_r0_s": 6.026
+    },
+    {
+      "label": "L3_full_attn_q_proj",
+      "shape": [
+        8192,
+        2560
+      ],
+      "bpw_rtn": 3.25,
+      "bpw_v1": 3.2203,
+      "bpw_v3_r0": 3.2031,
+      "bpw_v3_r4": 3.2359,
+      "func_mse_rtn": 0.027365129441022873,
+      "func_mse_v1": 0.018367283046245575,
+      "func_mse_v3_r0": 0.012976696714758873,
+      "func_mse_v3_r4": 0.012814982794225216,
+      "gain_v3_r0_vs_rtn_x": 2.109,
+      "gain_v3_r0_vs_v1_x": 1.415,
+      "gain_v3_r4_vs_v1_x": 1.433,
+      "gain_r4_vs_r0_x": 1.013,
+      "cos_v3_r0": 0.988705,
+      "cos_v3_r4": 0.988846,
+      "compress_r0_s": 6.73
+    },
+    {
+      "label": "L3_full_attn_o_proj",
+      "shape": [
+        2560,
+        4096
+      ],
+      "bpw_rtn": 3.25,
+      "bpw_v1": 3.2281,
+      "bpw_v3_r0": 3.2031,
+      "bpw_v3_r4": 3.2437,
+      "func_mse_rtn": 0.030465057119727135,
+      "func_mse_v1": 0.019268665462732315,
+      "func_mse_v3_r0": 0.013777184300124645,
+      "func_mse_v3_r4": 0.013420931994915009,
+      "gain_v3_r0_vs_rtn_x": 2.211,
+      "gain_v3_r0_vs_v1_x": 1.399,
+      "gain_v3_r4_vs_v1_x": 1.436,
+      "gain_r4_vs_r0_x": 1.027,
+      "cos_v3_r0": 0.988514,
+      "cos_v3_r4": 0.988813,
+      "compress_r0_s": 3.027
+    },
+    {
+      "label": "L31_mlp_up_proj",
+      "shape": [
+        9216,
+        2560
+      ],
+      "bpw_rtn": 3.25,
+      "bpw_v1": 3.2194,
+      "bpw_v3_r0": 3.2031,
+      "bpw_v3_r4": 3.2351,
+      "func_mse_rtn": 0.01400773599743843,
+      "func_mse_v1": 0.009569949470460415,
+      "func_mse_v3_r0": 0.006642751395702362,
+      "func_mse_v3_r4": 0.006598000880330801,
+      "gain_v3_r0_vs_rtn_x": 2.109,
+      "gain_v3_r0_vs_v1_x": 1.441,
+      "gain_v3_r4_vs_v1_x": 1.45,
+      "gain_r4_vs_r0_x": 1.007,
+      "cos_v3_r0": 0.988743,
+      "cos_v3_r4": 0.988819,
+      "compress_r0_s": 6.081
+    }
+  ],
+  "vram_after": {
+    "torch_allocated_mib": 8.38,
+    "torch_max_allocated_mib": 613.96,
+    "torch_reserved_mib": 22.0,
+    "torch_max_reserved_mib": 692.0,
+    "nvidia_smi_free_mib": 1114,
+    "nvidia_smi_used_mib": 2822,
+    "power_draw_w": 44.43,
+    "temperature_c": 72
+  }
+}

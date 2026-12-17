@@ -1,0 +1,184 @@
+{
+  "guard": {
+    "mode": "streaming_guarded",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_mib": 4095.69,
+    "nvidia_smi_free_mib": 1314,
+    "nvidia_smi_used_mib": 2622,
+    "power_draw_w": 49.3,
+    "temperature_c": 73,
+    "pid_24432_active": true,
+    "per_process_fraction": 0.18,
+    "vram_cap_mib": 737.22
+  },
+  "vram_after": {
+    "torch_allocated_mib": 8.12,
+    "torch_max_allocated_mib": 612.4,
+    "torch_reserved_mib": 20.0,
+    "torch_max_reserved_mib": 712.0,
+    "nvidia_smi_free_mib": 1189,
+    "nvidia_smi_used_mib": 2747,
+    "power_draw_w": 40.06,
+    "temperature_c": 71
+  },
+  "layers": [
+    {
+      "label": "L0_linear_in_proj_qkv",
+      "shape": [
+        8192,
+        2560
+      ],
+      "vida_bpw": 3.2203,
+      "vida_bytes": 8441856,
+      "vida_rank": 4,
+      "rtn_g64_bpw": 3.25,
+      "rtn_g64_bytes": 8519680,
+      "rtn_g128_bpw": 3.125,
+      "weight_mse_vida": 6.036434569978155e-06,
+      "weight_mse_rtn64": 9.02438387129223e-06,
+      "func_mse_vida": 0.015459900721907616,
+      "func_mse_rtn64": 0.02317994087934494,
+      "func_mse_rtn128": 0.028839437291026115,
+      "func_gain_vs_rtn64_x": 1.499,
+      "func_gain_vs_rtn128_x": 1.865,
+      "cosine_vida": 0.982831,
+      "cosine_rtn64": 0.975347
+    },
+    {
+      "label": "L0_linear_out_proj",
+      "shape": [
+        2560,
+        4096
+      ],
+      "vida_bpw": 3.2281,
+      "vida_bytes": 4231168,
+      "vida_rank": 4,
+      "rtn_g64_bpw": 3.25,
+      "rtn_g64_bytes": 4259840,
+      "rtn_g128_bpw": 3.125,
+      "weight_mse_vida": 4.876137154496973e-06,
+      "weight_mse_rtn64": 7.490617917937925e-06,
+      "func_mse_vida": 0.02001062221825123,
+      "func_mse_rtn64": 0.03089164011180401,
+      "func_mse_rtn128": 0.037544965744018555,
+      "func_gain_vs_rtn64_x": 1.544,
+      "func_gain_vs_rtn128_x": 1.876,
+      "cosine_vida": 0.982888,
+      "cosine_rtn64": 0.974832
+    },
+    {
+      "label": "L0_mlp_gate_proj",
+      "shape": [
+        9216,
+        2560
+      ],
+      "vida_bpw": 3.2194,
+      "vida_bytes": 9494528,
+      "vida_rank": 4,
+      "rtn_g64_bpw": 3.25,
+      "rtn_g64_bytes": 9584640,
+      "rtn_g128_bpw": 3.125,
+      "weight_mse_vida": 2.5161675694107544e-06,
+      "weight_mse_rtn64": 3.843683316517854e-06,
+      "func_mse_vida": 0.006510949227958918,
+      "func_mse_rtn64": 0.009818159975111485,
+      "func_mse_rtn128": 0.011757745407521725,
+      "func_gain_vs_rtn64_x": 1.508,
+      "func_gain_vs_rtn128_x": 1.806,
+      "cosine_vida": 0.984232,
+      "cosine_rtn64": 0.977194
+    },
+    {
+      "label": "L0_mlp_down_proj",
+      "shape": [
+        2560,
+        9216
+      ],
+      "vida_bpw": 3.2194,
+      "vida_bytes": 9494528,
+      "vida_rank": 4,
+      "rtn_g64_bpw": 3.25,
+      "rtn_g64_bytes": 9584640,
+      "rtn_g128_bpw": 3.125,
+      "weight_mse_vida": 2.237157104900689e-06,
+      "weight_mse_rtn64": 3.4725510431599105e-06,
+      "func_mse_vida": 0.020392928272485733,
+      "func_mse_rtn64": 0.03198977932333946,
+      "func_mse_rtn128": 0.03873547539114952,
+      "func_gain_vs_rtn64_x": 1.569,
+      "func_gain_vs_rtn128_x": 1.899,
+      "cosine_vida": 0.98465,
+      "cosine_rtn64": 0.976918
+    },
+    {
+      "label": "L3_full_attn_q_proj",
+      "shape": [
+        8192,
+        2560
+      ],
+      "vida_bpw": 3.2203,
+      "vida_bytes": 8441856,
+      "vida_rank": 4,
+      "rtn_g64_bpw": 3.25,
+      "rtn_g64_bytes": 8519680,
+      "rtn_g128_bpw": 3.125,
+      "weight_mse_vida": 7.223311058623949e-06,
+      "weight_mse_rtn64": 1.0700740858737845e-05,
+      "func_mse_vida": 0.018367283046245575,
+      "func_mse_rtn64": 0.027365129441022873,
+      "func_mse_rtn128": 0.03284614533185959,
+      "func_gain_vs_rtn64_x": 1.49,
+      "func_gain_vs_rtn128_x": 1.788,
+      "cosine_vida": 0.984021,
+      "cosine_rtn64": 0.977173
+    },
+    {
+      "label": "L3_full_attn_o_proj",
+      "shape": [
+        2560,
+        4096
+      ],
+      "vida_bpw": 3.2281,
+      "vida_bytes": 4231168,
+      "vida_rank": 4,
+      "rtn_g64_bpw": 3.25,
+      "rtn_g64_bytes": 4259840,
+      "rtn_g128_bpw": 3.125,
+      "weight_mse_vida": 4.718336640507914e-06,
+      "weight_mse_rtn64": 7.428456683555851e-06,
+      "func_mse_vida": 0.019268665462732315,
+      "func_mse_rtn64": 0.030465057119727135,
+      "func_mse_rtn128": 0.036937545984983444,
+      "func_gain_vs_rtn64_x": 1.581,
+      "func_gain_vs_rtn128_x": 1.917,
+      "cosine_vida": 0.983937,
+      "cosine_rtn64": 0.975822
+    },
+    {
+      "label": "L31_mlp_up_proj",
+      "shape": [
+        9216,
+        2560
+      ],
+      "vida_bpw": 3.2194,
+      "vida_bytes": 9494528,
+      "vida_rank": 4,
+      "rtn_g64_bpw": 3.25,
+      "rtn_g64_bytes": 9584640,
+      "rtn_g128_bpw": 3.125,
+      "weight_mse_vida": 3.7066222375869984e-06,
+      "weight_mse_rtn64": 5.510629762284225e-06,
+      "func_mse_vida": 0.009569949470460415,
+      "func_mse_rtn64": 0.01400773599743843,
+      "func_mse_rtn128": 0.016863178461790085,
+      "func_gain_vs_rtn64_x": 1.464,
+      "func_gain_vs_rtn128_x": 1.762,
+      "cosine_vida": 0.983786,
+      "cosine_rtn64": 0.977272
+    }
+  ]
+}

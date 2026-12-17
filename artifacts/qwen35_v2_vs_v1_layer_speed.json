@@ -1,0 +1,74 @@
+{
+  "guard": {
+    "mode": "streaming_guarded",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_mib": 4095.69,
+    "nvidia_smi_free_mib": 1398,
+    "nvidia_smi_used_mib": 2538,
+    "power_draw_w": 50.09,
+    "temperature_c": 72,
+    "pid_24432_active": false,
+    "per_process_fraction": 0.18,
+    "vram_cap_mib": 737.22
+  },
+  "layers": {
+    "layer_00_linear_attention": {
+      "ms_v1": 11.5443,
+      "ms_v2_with_lora": 2.2986,
+      "ms_v2_no_lora": 2.236,
+      "lora_overhead_ms": 0.0626,
+      "speedup_v2_vs_v1": 5.022,
+      "breakdown_v2_ms": {
+        "2x_rmsnorm": 0.0121,
+        "attn": 1.3606,
+        "mlp": 0.9584
+      }
+    },
+    "layer_03_full_attention": {
+      "ms_v1": 3.7352,
+      "ms_v2_with_lora": 2.8631,
+      "ms_v2_no_lora": 1.8388,
+      "lora_overhead_ms": 1.0243,
+      "speedup_v2_vs_v1": 1.305,
+      "breakdown_v2_ms": {
+        "2x_rmsnorm": 0.011,
+        "attn": 1.0031,
+        "mlp": 1.039
+      }
+    }
+  },
+  "lm_head_248320x2560": {
+    "v1_int3_mib": 241.55,
+    "v1_int3_ms": 36.8,
+    "v1_int3_bw_gbps": 6.88,
+    "v2_int4_mib": 322.07,
+    "v2_int4_ms": 3.3803,
+    "v2_int4_bw_gbps": 99.91,
+    "speedup_v2_int4_vs_v1_int3": 10.886
+  },
+  "projected_32layer_resident_decode": {
+    "note": "Suma exacta de mediciones GPU reales 24*L0 + 8*L3 + lm_head (bajo carga GPU compartida actual)",
+    "v1_total_ms": 343.74,
+    "v1_est_tok_s": 2.91,
+    "v2_with_lora_total_ms": 81.45,
+    "v2_with_lora_est_tok_s": 12.28,
+    "v2_no_lora_total_ms": 71.75,
+    "v2_no_lora_est_tok_s": 13.94,
+    "lora_32layer_overhead_ms": 9.7,
+    "speedup_v2_vs_v1": 4.22
+  },
+  "vram_after": {
+    "torch_allocated_mib": 50.28,
+    "torch_max_allocated_mib": 373.7,
+    "torch_reserved_mib": 90.0,
+    "torch_max_reserved_mib": 414.0,
+    "nvidia_smi_free_mib": 1139,
+    "nvidia_smi_used_mib": 2806,
+    "power_draw_w": 50.01,
+    "temperature_c": 73
+  }
+}

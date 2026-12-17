@@ -1,0 +1,148 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1650 (sm_75)",
+  "cubin": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\kernels\\vida_turing_sm75.cubin",
+  "peak_torch_mib": 18.76,
+  "gpu_post": {
+    "free_mib": 1201.0,
+    "used_mib": 2735.0,
+    "temperature_c": 73.0,
+    "power_w": 47.33
+  },
+  "models": [
+    {
+      "tag": "nvidia_nemotron35_8b",
+      "meta": {
+        "repo": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "tensor": "model.layers.0.mlp.down_proj.weight",
+        "shard": "model-00001-of-00004.safetensors",
+        "shape_original": [
+          4096,
+          14336
+        ],
+        "shape_usada": [
+          2048,
+          2048
+        ]
+      },
+      "budget_exact_bpw": {
+        "rtn_control": 3.5,
+        "vida_g64": 3.5,
+        "vida_g128_plus_rank8": 3.5
+      },
+      "bytes": {
+        "fp16_orig": 8388608,
+        "rtn_control": 1835008,
+        "vida_g64": 1835008,
+        "vida_g128_plus_rank8": 1835008
+      },
+      "fidelity_X_test": {
+        "mse_y_rtn": 0.021556628867983818,
+        "mse_y_vida_g64": 0.014114542864263058,
+        "mse_y_vida_g128_plus_rank8": 0.014911586418747902,
+        "R_vida_g64_vs_rtn_pct": 34.523,
+        "R_vida_plus_rank8_vs_rtn_pct": 30.826,
+        "mse_w_rtn": 6.043234861863311e-06,
+        "mse_w_vida_g64": 3.8225057323870715e-06,
+        "mse_w_vida_plus_rank8": 4.083551175426692e-06
+      },
+      "gtx1650_sm75_live": {
+        "dense_fp16_ms": 0.3723,
+        "vida_cubin_ms": 0.1303,
+        "vida_cubin_plus_rank8_ms": 0.1816,
+        "speedup_cubin_vs_fp16": 2.857,
+        "speedup_cubin_res_vs_fp16": 2.05,
+        "gpu_vs_cpu_rel_l2_err": 0.00042496478999964893
+      }
+    },
+    {
+      "tag": "qwen4_35b_a3b",
+      "meta": {
+        "repo": "Qwen/Qwen4-35B-A3B",
+        "tensor": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+        "shard": "model-00032-of-00033.safetensors",
+        "shape_original": [
+          8192,
+          2048
+        ],
+        "shape_usada": [
+          2048,
+          2048
+        ]
+      },
+      "budget_exact_bpw": {
+        "rtn_control": 3.5,
+        "vida_g64": 3.5,
+        "vida_g128_plus_rank8": 3.5
+      },
+      "bytes": {
+        "fp16_orig": 8388608,
+        "rtn_control": 1835008,
+        "vida_g64": 1835008,
+        "vida_g128_plus_rank8": 1835008
+      },
+      "fidelity_X_test": {
+        "mse_y_rtn": 0.17099599540233612,
+        "mse_y_vida_g64": 0.08935219794511795,
+        "mse_y_vida_g128_plus_rank8": 0.09914328157901764,
+        "R_vida_g64_vs_rtn_pct": 47.746,
+        "R_vida_plus_rank8_vs_rtn_pct": 42.02,
+        "mse_w_rtn": 5.01807990076486e-05,
+        "mse_w_vida_g64": 2.2852047550259158e-05,
+        "mse_w_vida_plus_rank8": 2.5697254386614077e-05
+      },
+      "gtx1650_sm75_live": {
+        "dense_fp16_ms": 0.3825,
+        "vida_cubin_ms": 0.1486,
+        "vida_cubin_plus_rank8_ms": 0.1684,
+        "speedup_cubin_vs_fp16": 2.574,
+        "speedup_cubin_res_vs_fp16": 2.271,
+        "gpu_vs_cpu_rel_l2_err": 0.00041233949013985693
+      }
+    },
+    {
+      "tag": "qwen35_4b",
+      "meta": {
+        "repo": "Qwen/Qwen3.5-4B",
+        "tensor": "model.language_model.layers.1.mlp.down_proj.weight",
+        "shard": "model.safetensors-00001-of-00002.safetensors",
+        "shape_original": [
+          2560,
+          9216
+        ],
+        "shape_usada": [
+          2048,
+          2048
+        ]
+      },
+      "budget_exact_bpw": {
+        "rtn_control": 3.5,
+        "vida_g64": 3.5,
+        "vida_g128_plus_rank8": 3.5
+      },
+      "bytes": {
+        "fp16_orig": 8388608,
+        "rtn_control": 1835008,
+        "vida_g64": 1835008,
+        "vida_g128_plus_rank8": 1835008
+      },
+      "fidelity_X_test": {
+        "mse_y_rtn": 0.010810391046106815,
+        "mse_y_vida_g64": 0.006994736846536398,
+        "mse_y_vida_g128_plus_rank8": 0.0076136160641908646,
+        "R_vida_g64_vs_rtn_pct": 35.296,
+        "R_vida_plus_rank8_vs_rtn_pct": 29.571,
+        "mse_w_rtn": 3.0562564461433794e-06,
+        "mse_w_vida_g64": 1.9355761651240755e-06,
+        "mse_w_vida_plus_rank8": 2.0911343199259136e-06
+      },
+      "gtx1650_sm75_live": {
+        "dense_fp16_ms": 0.3718,
+        "vida_cubin_ms": 0.1335,
+        "vida_cubin_plus_rank8_ms": 0.1569,
+        "speedup_cubin_vs_fp16": 2.784,
+        "speedup_cubin_res_vs_fp16": 2.37,
+        "gpu_vs_cpu_rel_l2_err": 0.0004095604526810348
+      }
+    }
+  ]
+}

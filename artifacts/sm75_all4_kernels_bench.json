@@ -1,0 +1,29 @@
+{
+  "nvrtc_ver": "12.9",
+  "ptx_bytes": 52145,
+  "cubin_bytes": 36704,
+  "ptx_counts": {
+    "dp4a": 36,
+    "f16x2": 3,
+    "shfl_down": 20
+  },
+  "ptxas_verbose": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'vida_dequant_gemm_dp4a_tiled_sm75' for 'sm_75'\nptxas info    : Function properties for vida_dequant_gemm_dp4a_tiled_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers, 3072 bytes smem, 428 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'vida_unpack_to_half_sm75' for 'sm_75'\nptxas info    : Function properties for vida_unpack_to_half_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 22 registers, used 0 barriers, 408 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'vida_dequant_gemv_dp4a_sm75' for 'sm_75'\nptxas info    : Function properties for vida_dequant_gemv_dp4a_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 57 registers, used 0 barriers, 424 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'vida_dequant_gemv_half2_sm75' for 'sm_75'\nptxas info    : Function properties for vida_dequant_gemv_half2_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 0 barriers, 416 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms",
+  "prefill_B64_M2560_K2560": {
+    "rel_l2_err_vs_int8_ref": 0.0002070497430395335,
+    "tiled_dp4a_cubin_ms": 2.1502,
+    "tiled_dp4a_tops": 0.3901,
+    "torch_fp16_ms": 2.1697,
+    "torch_fp32_ms": 1.0389,
+    "speedup_vs_fp16": 1.009
+  },
+  "vram_after": {
+    "torch_allocated_mib": 50.52,
+    "torch_max_allocated_mib": 51.15,
+    "torch_reserved_mib": 70.0,
+    "torch_max_reserved_mib": 70.0,
+    "nvidia_smi_free_mib": 1214,
+    "nvidia_smi_used_mib": 2722,
+    "power_draw_w": 49.35,
+    "temperature_c": 73
+  }
+}

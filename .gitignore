@@ -1,0 +1,38 @@
+# Python / virtualenvs / caches
+.venv/
+.cache/
+.tmp/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Model weights, compressed checkpoints, and binary caches
+compressed_qwen35_4b/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.npz
+
+# Compiled binaries (reproducible from .cu and .c sources)
+*.cubin
+*.ptx
+*.dll
+*.so
+*.pyd
+*.lib
+*.exp
+*.obj
+*.o
+
+# Sealed blind-box archives and private working files (publish only Pacto deliverables & seals)
+fe_bose_hadamard/sobres/*.zip
+fe_bose_hadamard/caja-01/material/
+fe_bose_hadamard/caja-01/0*
+fe_bose_hadamard/caja-01/quant_methods.py
+fe_bose_hadamard/caja-01/fwht_bench.*
+fe_bose_hadamard/registro.txt
+MISION-NVIDIA-1650.md
+*.log

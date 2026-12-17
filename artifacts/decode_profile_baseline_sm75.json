@@ -1,0 +1,23 @@
+{
+  "avg_ms": {
+    "embed_ms": 1.76,
+    "masks_rotary_ms": 1.081,
+    "lm_head_ms": 17.479,
+    "24x_linear_attn_ms": 132.446,
+    "8x_full_attn_ms": 29.232,
+    "32x_mlp_ms": 107.544,
+    "64x_rmsnorm_ms": 40.587,
+    "total_ms": 330.129,
+    "est_tokens_per_sec": 3.029
+  },
+  "vram": {
+    "torch_allocated_mib": 1686.72,
+    "torch_max_allocated_mib": 1822.46,
+    "torch_reserved_mib": 1998.0,
+    "torch_max_reserved_mib": 1998.0,
+    "nvidia_smi_free_mib": 1697,
+    "nvidia_smi_used_mib": 2239,
+    "power_draw_w": 21.68,
+    "temperature_c": 63
+  }
+}

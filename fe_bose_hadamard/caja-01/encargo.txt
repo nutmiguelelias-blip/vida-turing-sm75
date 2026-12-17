@@ -1,0 +1,64 @@
+Caja cerrada. Lee PACTO.md y cúmplelo estrictamente. Trabaja SOLO dentro de esta carpeta (`caja-01`). No leas ni explores carpetas padre ni archivos externos. Sin internet; no instales paquetes externos.
+
+HERRAMIENTAS LOCALES Y PRESUPUESTO
+- Intérprete Python con NumPy disponible en: `D:\antigravity-trabajo\nvidia-1650-vida-steroids-20261217\.venv\Scripts\python.exe` (úsalo solo en CPU; NO uses CUDA/GPU para no competir con otros procesos).
+- Compilador Clang opcional en: `D:/Herramientas/llvm-mingw/llvm-mingw-20261117-ucrt-x86_64/bin/clang.exe`.
+- Máximo 2 hilos (`OMP_NUM_THREADS=2`, `OPENBLAS_NUM_THREADS=2`, `MKL_NUM_THREADS=2`) y máximo 1,5 GB de RAM.
+- Español claro y directo. No preguntes para qué es.
+
+DEFINICIONES Y DATOS
+1. Lee `material/` (solo lectura; `SELLO-entrada.sha256` verifica su integridad):
+   - 5 matrices reales de pesos FP32 de tamaño `1024 x 2048`: `M0_linear_qkv.npy`, `M1_mlp_down.npy`, `M2_full_q.npy`, `M3_mlp_up.npy`, `M4_embed_vocab.npy`, más `metadata.json`.
+2. Contabilidad estricta de bytes (toda variante evaluada DEBE cumplir `bpw <= 3.2500`, contando CADA bit real):
+   - Códigos de 3 bits: `3.0000 bpw`.
+   - Escalas en FP16 (`16` bits cada una; simular exactamente redondeo `np.float16` en cuantización y dequantización!).
+   - Bits de mapa / selector por bloque o tile (contados exactamente).
+   - Cualquier tabla global compartida (ej. 8 niveles FP16 = 16 bytes) debe declararse explícitamente y contabilizarse.
+   - Transformación ortogonal fija de entrada/pesos (`H_256`, bloque Walsh-Hadamard ortonormal `256 x 256`, `H_256 @ H_256.T = I_256`): `0` bytes extra de almacenamiento si es determinista; si usa signos aleatorios `D`, `0` bytes por grupo si provienen de semilla fija global.
+3. Métricas obligatorias por matriz `W` (`M=1024, K=2048`) y reconstrucción `W_hat`:
+   - `weight_mse = mean((W - W_hat)^2)` y `weight_rel_l2 = ||W - W_hat||_F / ||W||_F`.
+   - Dos bancos deterministas de activaciones `X` (`32 x 2048`, FP32):
+     - `X_gauss`: `rng = np.random.default_rng(101); X_gauss = rng.standard_normal((32, 2048)).astype(np.float32)`.
+     - `X_heavy` (outliers por canal): `rng = np.random.default_rng(202); ch_scale = (1.0 + np.abs(rng.standard_t(df=3.0, size=(1, 2048)))).astype(np.float32); X_heavy = (rng.standard_normal((32, 2048)).astype(np.float32) * ch_scale)`.
+   - `func_mse_gauss = mean((X_gauss @ W.T - X_gauss @ W_hat.T)^2)` y `cosine_gauss`.
+   - `func_mse_heavy = mean((X_heavy @ W.T - X_heavy @ W_hat.T)^2)` y `cosine_heavy`.
+   - `func_mse_mean = 0.5 * (func_mse_gauss / mean((X_gauss @ W.T)^2) + func_mse_heavy / mean((X_heavy @ W.T)^2))` (error funcional relativo normalizado promedio).
+   - Reportar también medias geométricas sobre las 5 matrices `M0..M4` (y separadamente mediana sobre `M0..M3` vs valor en `M4_embed_vocab`).
+
+MÉTODOS OBLIGATORIOS A COMPARAR
+1. **Control A — `RTN_g64` (sin rotación, `3.2500 bpw` exactos):**
+   - Grupos de `64` columnas contiguas por fila; 1 escala FP16 `s = max(abs(w_g)) / 7.0`; niveles impares uniformes `c(q) = 2q - 7` para `q in {0..7}` (`q = clip(round(w/(2s) + 3.5), 0, 7)`).
+2. **Control B — `VIDA_2lvl` (sin rotación, `3.1875 bpw` exactos):**
+   - Pares de filas (`2` filas contiguas) x `group_cols = 256` (`512` pesos/grupo), particionado en `64` tiles de tamaño `2 x 4` (`8` pesos/tile).
+   - 2 escalas FP16 por grupo: `s_hi = fp16(max(abs(w_g)) / 7.0)` y `s_lo = fp16(rho * s_hi)` eligiendo `rho in {0.40, 0.48, 0.56, 0.64, 0.72, 0.80}` que minimiza el SSE total del grupo.
+   - Mapa de `1` bit por tile (`64` bits/grupo = `0.125 bpw`): asigna escala `s_hi` a los hasta `16` tiles (`<= 25%`) con mayor ahorro positivo `SSE_lo - SSE_hi > 0` (`AskLargest`), resto en `s_lo`.
+   - Rejilla impar uniforme `c(q) = 2q - 7`. Costo exacto: `3.0 + 64/512 + 32/512 = 3.1875 bpw`.
+3. **Variante C1 — `H256 + RTN_g64` (`3.2500 bpw`):**
+   - Rotación ortogonal exacta por bloques Walsh-Hadamard `H_256` en columnas (`W' = W H_256`, `W_hat = Q(W') H_256^T`), usando `RTN_g64`. Evaluar también versión con signos aleatorios `D H_256` (semilla fija `303`) si aporta diferencia.
+4. **Variante C2 — `H256 + VIDA_2lvl` (`3.1875 bpw`):**
+   - Misma rotación ortogonal `H_256` (y comparación opcional con `D H_256`) + `VIDA_2lvl`.
+5. **Variante D — `H256 + VIDA_2lvl + Codebook No Uniforme de 8 niveles` (`<= 3.1875 bpw`, 0 bytes extra por grupo):**
+   - Reemplazar los 8 niveles impares uniformes `{-7,-5,-3,-1,+1,+3,+5,+7}` por una tabla global fija de 8 niveles simétricos `{-c3, -c2, -c1, -c0, +c0, +c1, +c2, +c3}` normalizada a `c3 = 7.0` (0 bytes extra por grupo; tabla global de 16 bytes en total).
+   - Construir y evaluar DOS codebooks teóricos sin sobreajustar a las 5 matrices:
+     - **D1 (`LloydMax_Gauss`):** niveles óptimos Lloyd-Max de 8 niveles para `N(0, 1)`.
+     - **D2 (`Bose_GSM`):** niveles óptimos Lloyd-Max de 8 niveles para una distribución marginal isotrópica de mezcla gaussiana de escalas / cola tipo Bose con ley de cola de proyección proporcional a `1/(exp(z) - 1) = sum_{m>=1} exp(-m*z)` (derivar numéricamente la densidad 1D correspondiente y sus 8 centroides óptimos; si se compara también con una densidad Laplace / mezcla exponencial explícita, documentar con precisión matemática la densidad usada).
+6. **Variante E — `H256 + Cascada Multiescala 3+ niveles (escalera Bose / GSM)` (`<= 3.2500 bpw` estricto):**
+   - Diseñar y probar al menos dos esquemas explícitos de 3 o 4 escalas por grupo (p. ej. escalera armónica Bose `s_m = s_hi / m` para `m in {1, 2, 3, 4}` o escalas libres/geométricas) ajustando tamaño de tile (p. ej. `2x8` con selector 2-bit -> `2/16 = 0.125 bpw`, o `2x4` con codificación compacta, o grupos de `512` pesos con 3–4 escalas FP16) de modo que **todos los bits reales sumen `<= 3.2500 bpw`**.
+   - Comparar tanto con rejilla impar uniforme como con el mejor codebook fijo de (D).
+7. **Medición de latencia de la transformada FWHT-256:**
+   - Medir en CPU (y estimar analíticamente en FLOPs / accesos a memoria) el costo de aplicar `FWHT_256` a un vector `[1, 2048]` y un lote `[32, 2048]` para informar su viabilidad práctica en inferencia.
+
+TAREA (EN ORDEN ESTRICTO)
+1. **Antes** de programar experimentos o medir las matrices de `material/`, redacta `HIPOTESIS-SELLADAS.md` con 4 a 6 predicciones cuantitativas falsables (cada una con criterio numérico explícito de FALLA) y séllala en `HIPOTESIS-SELLADAS.md.sha256` (usando Python `hashlib.sha256`, formato `<hex>  HIPOTESIS-SELLADAS.md`). No la modifiques jamás después.
+2. Valida tu implementación mediante pruebas exactas / fuerza bruta en matrices pequeñas:
+   - Ortogonalidad exacta de `H_256`: `max|H_256 @ H_256.T - I| < 1e-6` y equivalencia `FWHT_256(W) == W @ H_256`.
+   - Paridad exacta entre `VIDA_2lvl` vectorizado y un bucle de referencia fuerza bruta en una matriz sintética `8 x 256` (0 discrepancias).
+   - Verificación exacta de la contabilidad de bytes y `bpw` de todas las variantes (`<= 3.2500 bpw`).
+   - Reporta 0 discrepancias (o detente y corrige antes de medir).
+3. Ejecuta las mediciones reproducibles sobre `M0..M4` con semillas fijas y reporta tablas completas por matriz y resúmenes agregados (media geométrica en `M0..M4`, mediana en `M0..M3` vs `M4_embed_vocab`, razones exactas de ganancia entre todos los métodos).
+4. Contrasta cada una de tus hipótesis selladas con veredicto estricto `CUMPLE` o `FALLA`, sin suavizar ni reinterpretar.
+
+ENTREGA
+- Crea `RESULTADO.md` desde el principio como borrador y complétalo al final (así nunca queda vacío si vence el tiempo).
+- Etiqueta cada afirmación con la taxonomía obligatoria: `DEMOSTRADO`, `EXACTO`, `MEDIDO` / `MUESTREADO`, `BÚSQUEDA`, `CONOCIDO` o `ESPECULATIVO`.
+- Conserva todos tus scripts, JSON/CSV de salidas y archivos de trabajo dentro de esta carpeta como evidencia del sobre. No modifiques `material/` ni `SELLO-entrada.sha256`.

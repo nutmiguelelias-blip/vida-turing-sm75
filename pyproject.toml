@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vida-turing-sm75"
+version = "0.3.0"
+description = "VIDA-Turing v3: Open-source 3-bit/4-bit fused CUDA sm_75 (NVIDIA Turing / GTX 1650) compression and inference engine with FWHT_256 + E2b"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+keywords = [
+    "nvidia",
+    "cuda",
+    "turing",
+    "sm_75",
+    "quantization",
+    "llm-inference",
+    "gtx-1650",
+    "qwen",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.5",
+    "transformers>=5.0",
+    "safetensors>=0.4",
+    "accelerate>=1.0",
+    "huggingface-hub>=0.25",
+    "numpy>=1.26",
+    "psutil>=5.9",
+]
+
+[project.scripts]
+vida-turing-v1 = "vida_turing_1650:main"
+vida-turing-v2 = "vida_turing_v2:main"
+vida-turing-v3 = "vida_turing_v3:main"
+
+[tool.setuptools]
+py-modules = [
+    "gpu_guard",
+    "vida_turing_1650",
+    "vida_turing_v2",
+    "vida_turing_v3",
+    "bench_v2_vs_v1_sm75",
+    "qwen4_range_audit",
+    "profile_decode_sm75",
+]

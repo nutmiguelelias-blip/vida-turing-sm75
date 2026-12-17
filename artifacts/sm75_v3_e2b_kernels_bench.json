@@ -1,0 +1,31 @@
+{
+  "ptxas_verbose": "ptxas info    : 0 bytes gmem, 288 bytes cmem[3]\nptxas info    : Compiling entry function 'vida_e2b_unpack_to_half_sm75' for 'sm_75'\nptxas info    : Function properties for vida_e2b_unpack_to_half_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 24 registers, used 0 barriers, 400 bytes cmem[0], 12 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'vida_e2b_gemv_v3_sm75' for 'sm_75'\nptxas info    : Function properties for vida_e2b_gemv_v3_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 60 registers, used 0 barriers, 408 bytes cmem[0], 12 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'fwht_256_sm75' for 'sm_75'\nptxas info    : Function properties for fwht_256_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 22 registers, used 0 barriers, 376 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms",
+  "cubin_bytes": 21096,
+  "fwht_256_sm75": {
+    "rel_l2_vs_fp64": 0.000208,
+    "inplace_roundtrip_rel_l2": 0.0002,
+    "ms_b1_k2560": 0.00887,
+    "ms_b1_k9216": 0.01034
+  },
+  "vida_e2b_2560x9216": {
+    "bpw": 3.203125,
+    "total_mib": 9.01,
+    "gemv_rel_l2_err": 0.000261,
+    "unpack_rel_l2_err": 0.000266,
+    "ms_gemv_v3": 0.1686,
+    "bw_gemv_gbps": 56.03,
+    "ms_unpack": 0.5295,
+    "ms_dense_fp16": 2.6579,
+    "speedup_v3_vs_fp16": 15.764
+  },
+  "vram_after": {
+    "torch_allocated_mib": 62.26,
+    "torch_max_allocated_mib": 319.04,
+    "torch_reserved_mib": 334.0,
+    "torch_max_reserved_mib": 334.0,
+    "nvidia_smi_free_mib": 839,
+    "nvidia_smi_used_mib": 3097,
+    "power_draw_w": 50.58,
+    "temperature_c": 72
+  }
+}

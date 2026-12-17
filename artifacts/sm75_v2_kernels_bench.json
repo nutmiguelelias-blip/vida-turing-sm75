@@ -1,0 +1,52 @@
+{
+  "ptxas_verbose": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'qwen35_gated_delta_norm_decode_sm75' for 'sm_75'\nptxas info    : Function properties for qwen35_gated_delta_norm_decode_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 29 registers, used 1 barriers, 1048 bytes smem, 440 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'qwen35_conv1d_silu_update_sm75' for 'sm_75'\nptxas info    : Function properties for qwen35_conv1d_silu_update_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 0 barriers, 392 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'qwen35_silu_mul_sm75' for 'sm_75'\nptxas info    : Function properties for qwen35_silu_mul_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 14 registers, used 0 barriers, 380 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'qwen35_rmsnorm_sm75' for 'sm_75'\nptxas info    : Function properties for qwen35_rmsnorm_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 13 registers, used 1 barriers, 32 bytes smem, 384 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'vida_int4_gemv_v2_sm75' for 'sm_75'\nptxas info    : Function properties for vida_int4_gemv_v2_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 46 registers, used 0 barriers, 392 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'vida_gemv_v2_sm75' for 'sm_75'\nptxas info    : Function properties for vida_gemv_v2_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 58 registers, used 0 barriers, 408 bytes cmem[0], 12 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms",
+  "cubin_bytes": 30880,
+  "vida_gemv_v2_2560x9216": {
+    "rel_l2_err": 0.000201,
+    "ms_v2": 0.1513,
+    "bw_v2_gbps": 62.11,
+    "ms_v1": 0.8409,
+    "ms_dense_fp16": 2.3289,
+    "speedup_v2_vs_v1": 5.557,
+    "speedup_v2_vs_fp16": 15.388
+  },
+  "vida_int4_lm_head_248320x2560": {
+    "rel_l2_err_4096": 0.000211,
+    "mib": 322.07,
+    "ms": 3.0946,
+    "bw_gbps": 109.13
+  },
+  "qwen35_rmsnorm": {
+    "max_abs_err": 0.0,
+    "ms_cuda_1x": 0.00814,
+    "ms_pytorch_1x": 0.42291,
+    "ms_64x_cuda": 0.521,
+    "speedup": 51.94
+  },
+  "qwen35_conv1d_update": {
+    "max_abs_err": 0.000488,
+    "state_exact": true,
+    "ms_cuda_1x": 0.00795,
+    "ms_pytorch_1x": 0.29894,
+    "speedup": 37.6
+  },
+  "qwen35_gated_delta_norm": {
+    "out_rel_l2_err": 0.000471,
+    "state_rel_l2_err": 9.7e-05,
+    "ms_cuda_1x": 0.06235,
+    "ms_pytorch_1x": 2.23757,
+    "ms_24x_cuda": 1.496,
+    "ms_24x_pytorch": 53.702,
+    "speedup": 35.89
+  },
+  "vram_after": {
+    "torch_allocated_mib": 14.91,
+    "torch_max_allocated_mib": 331.57,
+    "torch_reserved_mib": 372.0,
+    "torch_max_reserved_mib": 372.0,
+    "nvidia_smi_free_mib": 3009,
+    "nvidia_smi_used_mib": 927,
+    "power_draw_w": 15.65,
+    "temperature_c": 61
+  }
+}

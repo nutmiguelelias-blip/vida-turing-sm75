@@ -1,0 +1,45 @@
+{
+  "saved_path": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida\\embed_and_norm_int4.pt",
+  "embed_shape": [
+    248320,
+    2560
+  ],
+  "embed_int4_bytes": 337715200,
+  "embed_int4_mib": 322.07,
+  "embed_int4_bpw": 4.25,
+  "embed_v1_int3_mib": 241.55,
+  "delta_mib": 80.52,
+  "embed_weight_mse": 1.9065224830800495e-06,
+  "embed_rel_l2": 0.105977,
+  "kernel_parity_rel_l2": 0.000209,
+  "v2_text_compressed_bytes": 1782776832,
+  "v2_text_gib": 1.6603,
+  "v2_text_bpw": 3.3911,
+  "elapsed_s": 114.34,
+  "guard": {
+    "mode": "streaming_guarded",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_mib": 4095.69,
+    "nvidia_smi_free_mib": 1062,
+    "nvidia_smi_used_mib": 2874,
+    "power_draw_w": 49.53,
+    "temperature_c": 69,
+    "pid_24432_active": false,
+    "per_process_fraction": 0.18,
+    "vram_cap_mib": 737.22
+  },
+  "vram_after": {
+    "torch_allocated_mib": 8.12,
+    "torch_max_allocated_mib": 661.25,
+    "torch_reserved_mib": 10.0,
+    "torch_max_reserved_mib": 682.0,
+    "nvidia_smi_free_mib": 1005,
+    "nvidia_smi_used_mib": 2931,
+    "power_draw_w": 18.01,
+    "temperature_c": 65
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "toolchain": {
+    "nvrtc_dll": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\.venv\\Lib\\site-packages\\nvidia\\cuda_nvrtc\\bin\\nvrtc64_120_0.dll",
+    "nvrtc_version": "12.9",
+    "ptxas": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\.venv\\Lib\\site-packages\\nvidia\\cuda_nvcc\\bin\\ptxas.exe",
+    "cuobjdump": null,
+    "target_arch": "sm_75",
+    "ptx_bytes": 32106,
+    "cubin_bytes": 24040,
+    "ptxas_verbose": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'vida_dequant_gemv_dp4a_sm75' for 'sm_75'\nptxas info    : Function properties for vida_dequant_gemv_dp4a_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 57 registers, used 0 barriers, 424 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'vida_dequant_gemv_half2_sm75' for 'sm_75'\nptxas info    : Function properties for vida_dequant_gemv_half2_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 0 barriers, 416 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms"
+  },
+  "ptx_audit": {
+    "ptx_path": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\kernels\\vida_turing_sm75.ptx",
+    "dp4a_instructions": 4,
+    "f16x2_instructions": 3,
+    "shfl_down_instructions": 20
+  },
+  "sass_audit": {
+    "sass_path": null,
+    "idp_dp4a_instructions": null,
+    "hmul2_hfma2_instructions": null,
+    "shfl_warp_reduce_instructions": null
+  },
+  "gpu_pre": {
+    "free_mib": 1353.0,
+    "used_mib": 2583.0,
+    "temperature_c": 73.0,
+    "power_w": 50.47
+  },
+  "gpu_bench": {
+    "shape": {
+      "M": 2560,
+      "K": 9216,
+      "B": 1,
+      "group_cols": 64,
+      "tile_cols": 2
+    },
+    "packed_bytes": 10321920,
+    "packed_mib": 9.844,
+    "fp16_bytes": 47185920,
+    "fp16_mib": 45.0,
+    "effective_bpw": 3.5,
+    "compression_ratio_vs_fp16": 4.571,
+    "vida_dequant_gemv_half2_sm75": {
+      "ms": 0.7748,
+      "effective_bw_gbps": 13.32,
+      "max_abs_err_vs_ref": 0.002305269241333008,
+      "rel_l2_err_vs_ref": 0.00036295823520049453
+    },
+    "vida_dequant_gemv_dp4a_sm75": {
+      "ms": 1.2382,
+      "effective_bw_gbps": 8.34,
+      "max_abs_err_vs_int8_ref": 0.0018467903137207031,
+      "rel_l2_err_vs_int8_ref": 0.00020765494264196604,
+      "rel_l2_err_vs_fp16_ref": 0.009056713432073593
+    },
+    "torch_dense_fp16_linear": {
+      "ms": 2.66,
+      "effective_bw_gbps": 17.74
+    },
+    "speedup_dp4a_vs_dense_fp16": 2.148,
+    "speedup_half2_vs_dense_fp16": 3.433,
+    "peak_torch_allocated_mib": 64.01,
+    "gpu_post": {
+      "free_mib": 1268.0,
+      "used_mib": 2668.0,
+      "temperature_c": 70.0,
+      "power_w": 22.27
+    }
+  }
+}

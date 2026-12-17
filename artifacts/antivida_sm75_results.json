@@ -1,0 +1,121 @@
+{
+  "models": [
+    {
+      "tag": "nvidia_nemotron35_8b",
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "tensor": "model.layers.0.mlp.down_proj.weight",
+      "bytes_all_methods": 1835008,
+      "bpw_all_methods": 3.5,
+      "mse_y": {
+        "rtn": 0.021556628867983818,
+        "vida_direct": 0.014114542864263058,
+        "hadamard_vida": 0.01250496320426464,
+        "antivida_1_regressive": 0.02054254338145256,
+        "antivida_2_hadamard_regressive": 0.016436036676168442
+      },
+      "R_vs_rtn_pct": {
+        "vida_direct": 34.523,
+        "hadamard_vida": 41.99,
+        "antivida_1_regressive": 4.704,
+        "antivida_2_hadamard_regressive": 23.754
+      },
+      "delta_pp_vs_vida_direct": {
+        "hadamard_only": 7.467,
+        "antivida_1": -29.819,
+        "antivida_2": -10.769
+      },
+      "mse_w": {
+        "rtn": 6.043234861863311e-06,
+        "vida_direct": 3.8225057323870715e-06,
+        "hadamard_vida": 3.5091347854177e-06,
+        "antivida_1_regressive": 5.554870767809916e-06,
+        "antivida_2_hadamard_regressive": 4.7292978706536815e-06,
+        "paradox_av1_worse_W_better_Y": false
+      },
+      "gtx1650_sm75_antivida2": {
+        "cubin_ms": 0.1514,
+        "gpu_vs_cpu_rel_l2_err": 0.0003601379576139152,
+        "pack_av1_s": 3.71,
+        "pack_av2_s": 4.01
+      }
+    },
+    {
+      "tag": "qwen4_35b_a3b",
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "tensor": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+      "bytes_all_methods": 1835008,
+      "bpw_all_methods": 3.5,
+      "mse_y": {
+        "rtn": 0.17099599540233612,
+        "vida_direct": 0.08935219794511795,
+        "hadamard_vida": 0.0639457255601883,
+        "antivida_1_regressive": 0.12712983787059784,
+        "antivida_2_hadamard_regressive": 0.08528384566307068
+      },
+      "R_vs_rtn_pct": {
+        "vida_direct": 47.746,
+        "hadamard_vida": 62.604,
+        "antivida_1_regressive": 25.653,
+        "antivida_2_hadamard_regressive": 50.125
+      },
+      "delta_pp_vs_vida_direct": {
+        "hadamard_only": 14.858,
+        "antivida_1": -22.093,
+        "antivida_2": 2.379
+      },
+      "mse_w": {
+        "rtn": 5.01807990076486e-05,
+        "vida_direct": 2.2852047550259158e-05,
+        "hadamard_vida": 1.7933205526787788e-05,
+        "antivida_1_regressive": 3.324202407384291e-05,
+        "antivida_2_hadamard_regressive": 2.4284930987050757e-05,
+        "paradox_av1_worse_W_better_Y": false
+      },
+      "gtx1650_sm75_antivida2": {
+        "cubin_ms": 0.1305,
+        "gpu_vs_cpu_rel_l2_err": 0.0003405502357054502,
+        "pack_av1_s": 3.44,
+        "pack_av2_s": 3.62
+      }
+    },
+    {
+      "tag": "qwen35_4b",
+      "repo": "Qwen/Qwen3.5-4B",
+      "tensor": "model.language_model.layers.1.mlp.down_proj.weight",
+      "bytes_all_methods": 1835008,
+      "bpw_all_methods": 3.5,
+      "mse_y": {
+        "rtn": 0.010810391046106815,
+        "vida_direct": 0.006994736846536398,
+        "hadamard_vida": 0.006021428853273392,
+        "antivida_1_regressive": 0.010193603113293648,
+        "antivida_2_hadamard_regressive": 0.007974068634212017
+      },
+      "R_vs_rtn_pct": {
+        "vida_direct": 35.296,
+        "hadamard_vida": 44.3,
+        "antivida_1_regressive": 5.706,
+        "antivida_2_hadamard_regressive": 26.237
+      },
+      "delta_pp_vs_vida_direct": {
+        "hadamard_only": 9.003,
+        "antivida_1": -29.591,
+        "antivida_2": -9.059
+      },
+      "mse_w": {
+        "rtn": 3.0562564461433794e-06,
+        "vida_direct": 1.9355761651240755e-06,
+        "hadamard_vida": 1.6915786318350001e-06,
+        "antivida_1_regressive": 2.794906777126016e-06,
+        "antivida_2_hadamard_regressive": 2.285228902110248e-06,
+        "paradox_av1_worse_W_better_Y": false
+      },
+      "gtx1650_sm75_antivida2": {
+        "cubin_ms": 0.1492,
+        "gpu_vs_cpu_rel_l2_err": 0.0003611163410823792,
+        "pack_av1_s": 3.69,
+        "pack_av2_s": 3.5
+      }
+    }
+  ]
+}

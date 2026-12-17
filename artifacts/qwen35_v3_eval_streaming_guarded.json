@@ -1,0 +1,57 @@
+{
+  "engine": "VIDA-Turing v3 (E2b 1x256 4-scale LloydMax_Gauss + FWHT_256 + INT4 embed/lm_head)",
+  "load_time_s": 31.91,
+  "prompts_count": 4,
+  "total_prompt_tokens": 93,
+  "fidelity": {
+    "perplexity": 49.2071,
+    "mean_nll": 3.89604,
+    "reference_bf16_perplexity": 39.3609,
+    "eval_forward_ms": 14978.69,
+    "vs_ref": {
+      "mean_kl": 0.3351,
+      "mean_logit_mse": 0.68955,
+      "mean_logit_cosine": 0.93285,
+      "top1_match_rate": 0.75,
+      "top1_in_ref_top5_rate": 1.0
+    }
+  },
+  "decode": {
+    "mode": "streaming_guarded",
+    "prompt": "Explain briefly why Turing sm_75 supports INT8 dp4a and FP16 but lacks native BF16 tensor cores.",
+    "generated_text": "Explain briefly why Turing sm_75 supports INT8 dp4a and FP16 but lacks native BF16 tensor cores.\n\nThe primary reason **Turing SM_75**",
+    "prompt_tokens": 28,
+    "generated_tokens": 12,
+    "prefill_ms": 2660.25,
+    "decode_mean_ms_per_token": 832.18,
+    "decode_median_ms_per_token": 803.85,
+    "decode_tokens_per_sec_mean": 1.202,
+    "decode_tokens_per_sec_median": 1.244
+  },
+  "peak_vram": {
+    "torch_allocated_mib": 59.93,
+    "torch_max_allocated_mib": 360.89,
+    "torch_reserved_mib": 130.0,
+    "torch_max_reserved_mib": 386.0,
+    "nvidia_smi_free_mib": 1122,
+    "nvidia_smi_used_mib": 2814,
+    "power_draw_w": 49.71,
+    "temperature_c": 71
+  },
+  "guard": {
+    "mode": "streaming_guarded",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_mib": 4095.69,
+    "nvidia_smi_free_mib": 1323,
+    "nvidia_smi_used_mib": 2613,
+    "power_draw_w": 51.29,
+    "temperature_c": 69,
+    "pid_24432_active": false,
+    "per_process_fraction": 0.18,
+    "vram_cap_mib": 737.22
+  }
+}

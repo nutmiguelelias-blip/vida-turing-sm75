@@ -1,0 +1,44 @@
+{
+  "guard": {
+    "mode": "streaming_guarded",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_mib": 4095.69,
+    "nvidia_smi_free_mib": 1323,
+    "nvidia_smi_used_mib": 2613,
+    "power_draw_w": 50.05,
+    "temperature_c": 71,
+    "pid_24432_active": false,
+    "per_process_fraction": 0.18,
+    "vram_cap_mib": 737.22
+  },
+  "layers": {
+    "layer_00_linear_attention": {
+      "ms_v3": 3.1727,
+      "ms_attn": 0.4415,
+      "ms_mlp": 0.7922
+    },
+    "layer_03_full_attention": {
+      "ms_v3": 3.0738,
+      "ms_attn": 1.0545,
+      "ms_mlp": 0.5593
+    }
+  },
+  "lm_head_int4_ms": 3.115,
+  "lm_head_int4_bw_gbps": 108.42,
+  "projected_32layer_v3_ms": 103.85,
+  "projected_32layer_v3_tok_s": 9.63,
+  "vram_after": {
+    "torch_allocated_mib": 8.3,
+    "torch_max_allocated_mib": 331.72,
+    "torch_reserved_mib": 26.0,
+    "torch_max_reserved_mib": 350.0,
+    "nvidia_smi_free_mib": 1226,
+    "nvidia_smi_used_mib": 2710,
+    "power_draw_w": 35.83,
+    "temperature_c": 70
+  }
+}
