@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "VIDA-Turing v3 (sm_75): Fused 3-Bit/4-Bit CUDA Compression & Inference Kit for NVIDIA Turing / GTX 1650"
+message: "If you use VIDA-Turing v3, its sm_75 CUDA kernels (FWHT_256 + E2b + SHFL.IDX LUT), or its double-blind Protocolo Fe methodology, please cite this repository."
+type: software
+authors:
+  - family-names: "Flores"
+    given-names: "Miguel Elías"
+    alias: "Co-Creator & Orchestrator"
+repository-code: "https://github.com/nutmiguelelias-blip/vida-turing-sm75"
+url: "https://github.com/nutmiguelelias-blip/vida-turing-sm75"
+license: Apache-2.0
+version: "0.3.0"
+date-released: "2026-12-17"
+keywords:
+  - nvidia
+  - cuda
+  - turing
+  - sm_75
+  - gtx-1650
+  - quantization
+  - fwht
+  - llm-inference
+  - open-source

@@ -1,5 +1,7 @@
 # Informe Técnico · Motor VIDA-Turing en NVIDIA GeForce GTX 1650 (`sm_75`) + Qwen3.5-4B / Qwen4-35B-A3B
 
+**Co-creador y Orquestador:** Miguel Elías Flores  
+**Repositorio Open Source (Apache-2.0):** https://github.com/nutmiguelelias-blip/vida-turing-sm75  
 **Carpeta de trabajo exclusiva:** `D:\antigravity-trabajo\nvidia-1650-vida-steroids-20261217`  
 **Fecha:** `2026-12-17`  
 **Hardware medido:** `NVIDIA GeForce GTX 1650` (`TU117`, Turing `sm_75`, `4096 MiB` GDDR5, TGP `50 W`, Driver `616.92`, `nvcuda.dll` CUDA UMD `13.4.89`) · Host: `Intel Core i5-9300H` (4C/8T, AVX2+FMA, `15.85 GiB` RAM)

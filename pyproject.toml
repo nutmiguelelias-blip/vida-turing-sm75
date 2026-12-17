@@ -9,6 +9,10 @@ description = "VIDA-Turing v3: Open-source 3-bit/4-bit fused CUDA sm_75 (NVIDIA 
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
+authors = [
+    { name = "Miguel Elías Flores (Co-Creator & Orchestrator)" },
+]
+urls = { Homepage = "https://github.com/nutmiguelelias-blip/vida-turing-sm75", Repository = "https://github.com/nutmiguelelias-blip/vida-turing-sm75" }
 keywords = [
     "nvidia",
     "cuda",

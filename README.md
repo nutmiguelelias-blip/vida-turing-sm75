@@ -1,6 +1,7 @@
 # VIDA-Turing v3 (`sm_75`) · Run 4B LLMs Fast on a 4 GB NVIDIA GTX 1650
 
-**Version:** `0.3.0` · **License:** Apache-2.0 · **Target GPU:** NVIDIA GeForce GTX 1650 (`TU117`, Turing `sm_75`, `4 GB` GDDR5, `50 W`)
+**Version:** `0.3.0` · **License:** Apache-2.0 · **Co-Creator & Orchestrator:** Miguel Elías Flores  
+**Target GPU:** NVIDIA GeForce GTX 1650 (`TU117`, Turing `sm_75`, `4 GB` GDDR5, `50 W`) · **Kit Brief:** [`NVIDIA-COMMUNITY-KIT.md`](NVIDIA-COMMUNITY-KIT.md)
 
 ---
 
@@ -125,6 +126,12 @@ Once `vida_cli.py serve` (or global `vida serve`) is running on `http://127.0.0.
 - **OpenAI API endpoint:** `http://127.0.0.1:11435/v1/chat/completions` (model: `vida-turing-v3-qwen3.5-4b`, supports both `"stream": true` SSE and JSON)
 
 ---
+
+## Credits & Citation
+- **Co-Creator & Orchestrator:** **Miguel Elías Flores**
+- **AI Engineering & Blind-Box Audit:** Antigravity (`Gemini 4 Neon` & `Gemini 4 Carbon`)
+- **NVIDIA Developer Community Kit & Submission Brief:** [`NVIDIA-COMMUNITY-KIT.md`](NVIDIA-COMMUNITY-KIT.md)
+- **Citation:** See [`CITATION.cff`](CITATION.cff) (or click *"Cite this repository"* on GitHub) and [`NOTICE`](NOTICE).
 
 ## Known Limitations & Non-Claims
 - **Lossy compression:** Even at `ppl 49.21` (`KL 0.335`), `3.38 bpw` quantization is lossy relative to `BF16` (`ppl 39.36`) and factual accuracy on rare trivia can still slip (e.g., notice the 4B model still occasionally hallucinates hardware trivia when ungrounded). Activation-aware scaling / Hessian calibration (AWQ/GPTQ-style on top of `E2b + FWHT_256`) is left for future work.

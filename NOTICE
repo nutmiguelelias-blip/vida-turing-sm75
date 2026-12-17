@@ -1,0 +1,12 @@
+VIDA-Turing v3 (sm_75) — Open-Source CUDA Compression & Inference Kit
+Copyright 2026 Miguel Elías Flores and VIDA-Turing Contributors
+
+Co-Creator & Orchestrator: Miguel Elías Flores
+AI Engineering & Blind-Box Verification Partners: Antigravity (Gemini 4 Neon & Gemini 4 Carbon)
+
+Licensed under the Apache License, Version 2.0 (the "License").
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.
+
+Upstream models referenced in benchmarks (Qwen/Qwen3.5-4B, Qwen/Qwen4-35B-A3B,
+NVIDIA-Nemotron-3.5-Decision-8B-BF16) are not redistributed in this repository and
+remain governed by their respective upstream licenses.
