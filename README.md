@@ -111,7 +111,17 @@ uv pip install --python .venv\Scripts\python.exe torch transformers safetensors 
 .venv\Scripts\python.exe vida_turing_v3.py verify-parity
 .venv\Scripts\python.exe vida_turing_v3.py eval-v3 --max-new-tokens 32
 .venv\Scripts\python.exe vida_turing_v3.py bench-speed-v3
+
+# 5. Interactive Chat, One-Shot CLI, or OpenAI-Compatible Server + Local Web UI (http://127.0.0.1:11435)
+.venv\Scripts\python.exe vida_cli.py status
+.venv\Scripts\python.exe vida_cli.py "Explain CUDA warps in 3 lines"
+.venv\Scripts\python.exe vida_cli.py serve --host 127.0.0.1 --port 11435
 ```
+
+### Connect Any OpenAI SDK / Coding Tool to Your GTX 1650
+Once `vida_cli.py serve` (or global `vida serve`) is running on `http://127.0.0.1:11435`:
+- **Built-in offline Web Chat UI:** open `http://127.0.0.1:11435`
+- **OpenAI API endpoint:** `http://127.0.0.1:11435/v1/chat/completions` (model: `vida-turing-v3-qwen3.5-4b`, supports both `"stream": true` SSE and JSON)
 
 ---
 
