@@ -19,10 +19,10 @@ If you have an older **4 GB NVIDIA GTX 1650** laptop or desktop, modern 4B-param
   Original Qwen3.5-4B (8.68 GB BF16)  -->  OOM on 4 GB GTX 1650
                        │
                        ▼  VIDA-Turing v3 (FWHT_256 + E2b 4-scale + INT4 vocab)
-  Compressed Model (1.65 GB total!)   -->  Fits 100% inside 4 GB VRAM (or <=730 MB streaming!)
+  Compressed Model (1.65 GB total!)   -->  Fits 100% inside 4 GB VRAM (2049/4096 MiB total!)
                        │
                        ▼  Native sm_75 CUDA Kernels (0 register spills, SHFL.IDX LUT)
-  Perplexity 49.2 vs 39.4 BF16 (RTN was 174.6!) · Up to 109 GB/s GDDR5 · 15.8x faster GEMV
+  LIVE 24.74 tokens/s (40.6 W, 63 °C) · Perplexity 49.2 vs 39.4 BF16 (RTN: 174.6) · 109 GB/s
 ```
 
 > **Want the full technical report in Spanish?** See [`INFORME-NVIDIA-1650-VIDA.md`](INFORME-NVIDIA-1650-VIDA.md).  
@@ -44,6 +44,7 @@ Sources: [`artifacts/qwen35_eval_resident.json`](artifacts/qwen35_eval_resident.
 | **VIDA-Turing v3 (`E2b` + `FWHT_256` + `INT4` emb)** | **`1.6531 GiB`** (`3.3763`, `3.2207` layers) | **`49.2071`** | **`0.33510`** | **`0.68955`** | **`0.932850`** | **`75.0%`** | **`100.0%`** | **`"The primary reason **Turing SM_75**"`** |
 
 - **Zero-shot accuracy jump (v3 vs RTN / v1):** **3.55× lower perplexity than RTN** (**5.25× lower KL**, **4.39× lower logit MSE**), and **3.16× lower KL than v1** while using **fewer bytes than v2** (`1.6531 GiB` vs `1.6603 GiB`) and **zero LoRA adapters**!
+- **LIVE 100% VRAM-resident 32-layer decode speed on GTX 1650 (`artifacts/qwen35_v3_resident_live_api.json`):** **`24.74 tokens/s` (`40.4 ms/token`)** — **5.21× faster than v1 (`4.75 tok/s`)**, using **`1768.8 MiB` PyTorch VRAM (`2049 / 4096 MiB` total `nvidia-smi`, `1887 MiB` still free!)** at **`40.6 W` / `63 °C`**!
 - **Real streaming speed under strict `<= 730 MiB` VRAM cap (`32` layers streamed over PCIe every token):** v1 `0.834 tok/s` (`1199 ms/tok`) → **v3 `2.199 tok/s` mean / `2.259 tok/s` median (`442.8 ms/tok`)** — **2.7× faster even in PCIe streaming mode!**
 
 ### 2. Native Fused CUDA `sm_75` Kernel Suite (`0 bytes stack frame`, `0 spills` in `ptxas -O3 -v`)
@@ -126,6 +127,5 @@ Once `vida_cli.py serve` (or global `vida serve`) is running on `http://127.0.0.
 ---
 
 ## Known Limitations & Non-Claims
-- **Lossy compression:** Even at `ppl 49.21` (`KL 0.335`), `3.38 bpw` quantization is lossy relative to `BF16` (`ppl 39.36`). Activation-aware scaling / Hessian calibration (AWQ/GPTQ-style on top of `E2b + FWHT_256`) is left for future work.
-- **Resident 32-layer v3 live generation pending free VRAM:** During the v3 runs on the test laptop, an external GPU process continuously held `~2.64 GiB` of the 4 GiB GTX 1650 (`gpu_guard.py` strictly stayed under the `0.18` cap). All 32-layer v3 fidelity metrics (`ppl 49.21`, `KL 0.335`, `cosine 0.9329`, `Top-5 100%`) are bit-for-bit identical in resident and streaming modes; run `.venv\Scripts\python.exe vida_turing_v3.py eval-v3 --max-new-tokens 32` once `>= 2800 MiB` are free to benchmark full 32-layer resident `tokens/s` without contention.
+- **Lossy compression:** Even at `ppl 49.21` (`KL 0.335`), `3.38 bpw` quantization is lossy relative to `BF16` (`ppl 39.36`) and factual accuracy on rare trivia can still slip (e.g., notice the 4B model still occasionally hallucinates hardware trivia when ungrounded). Activation-aware scaling / Hessian calibration (AWQ/GPTQ-style on top of `E2b + FWHT_256`) is left for future work.
 - **License:** Distributed under the [Apache License 2.0](LICENSE). Model weights (`Qwen/Qwen3.5-4B`, `Qwen/Qwen4-35B-A3B`) are NOT included and remain subject to their respective upstream licenses.

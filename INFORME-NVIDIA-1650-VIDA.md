@@ -309,6 +309,6 @@ Se sometió a prueba ciega (5 matrices reales `1024×2048` de `Qwen/Qwen3.5-4B` 
 - **Velocidad real medida en GTX 1650 (bajo convivencia con proceso externo que reservó ~2.64 GiB):**
   - En `streaming_guarded` (`<= 730 MiB` VRAM, 32 capas transmitidas por PCIe cada token): **`2.199 tok/s` media (`2.259 tok/s` mediana, `442.8 ms/tok`)** — **2.7× más rápido que v1 streaming (`0.834 tok/s`)**.
   - En benchmark directo de capas reales (`bench-speed-v3`): Layer 0 (`GatedDeltaNet` + MLP) midió **`0.9955 ms`** en ventana de baja contención (**11.6×** frente a v1 `11.544 ms`; `2.730 ms` durante ráfagas externas de `45 W`), con suma `24×L0 + 8×L3 + lm_head` de **`48.39 ms` (`20.67 tok/s`)** en baja contención (`96.37 ms` / `10.38 tok/s` bajo ráfaga `45 W`).
-  - **Pendiente para cerrar la tabla residente 100 % VRAM:** ejecutar `.venv\Scripts\python.exe vida_turing_v3.py eval-v3 --max-new-tokens 32` en cuanto la GPU tenga `>= 2800 MiB` libres.
+  - **Medición 100 % residente en VRAM (`resident_full`, 32 capas completas + `lm_head` INT4 en vivo vía `vida serve` `/v1/chat/completions`, [`artifacts/qwen35_v3_resident_live_api.json`](artifacts/qwen35_v3_resident_live_api.json)):** **`24.74 tokens/s` (`40.42 ms/token`)** — **5.21× más rápido que v1 residente (`4.75 tok/s`)**, ocupando **`1768.8 MiB`** PyTorch (`1905.5 MiB` pico, `2049 / 4096 MiB` totales `nvidia-smi`, `1887 MiB` aún libres) a **`40.57 W` / `63 °C`**.
 
 
