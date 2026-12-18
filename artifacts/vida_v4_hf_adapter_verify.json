@@ -1,0 +1,531 @@
+{
+  "timestamp_utc": "2026-12-18T06:38:48Z",
+  "gpu_guard": {
+    "mode": "resident_full",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_mib": 4095.69,
+    "nvidia_smi_free_mib": 3766,
+    "nvidia_smi_used_mib": 170,
+    "power_draw_w": 3.74,
+    "temperature_c": 46,
+    "pid_24432_active": false,
+    "per_process_fraction": null,
+    "vram_cap_mib": 3510.0
+  },
+  "runtime": {
+    "platform": "win32",
+    "driver_lib": "nvcuda.dll",
+    "requested_arch": null,
+    "resolved_arch": "sm_75",
+    "force_ptx_jit": false,
+    "load_modes": {
+      "v3": "cubin",
+      "v2": "cubin"
+    },
+    "loaded_kernels": [
+      "fwht_256_sm75",
+      "qwen35_conv1d_silu_update_sm75",
+      "qwen35_gated_delta_norm_decode_sm75",
+      "qwen35_rmsnorm_sm75",
+      "qwen35_silu_mul_sm75",
+      "vida_e2b_gemv_v3_sm75",
+      "vida_e2b_unpack_to_half_sm75",
+      "vida_gemv_v2_sm75",
+      "vida_int4_gemv_v2_sm75"
+    ],
+    "cache_dir": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\kernels\\cache"
+  },
+  "ptx_jit_live_fallback": {
+    "load_modes": {
+      "v3": "ptx_jit",
+      "v2": "ptx_jit"
+    },
+    "b1_rel_l2_k384": 0.000363,
+    "b12_rel_l2_k384": 0.000397,
+    "passed": true
+  },
+  "vida_linear_parity": [
+    {
+      "M": 512,
+      "K": 2560,
+      "K_pad": 2560,
+      "bias": false,
+      "lora_rank": 0,
+      "bpw": 3.2031,
+      "batches": {
+        "B1": {
+          "rel_l2": 0.000296,
+          "cosine": 1.0
+        },
+        "B3": {
+          "rel_l2": 0.000291,
+          "cosine": 1.0
+        },
+        "B12": {
+          "rel_l2": 0.000352,
+          "cosine": 1.0
+        }
+      }
+    },
+    {
+      "M": 512,
+      "K": 2560,
+      "K_pad": 2560,
+      "bias": true,
+      "lora_rank": 0,
+      "bpw": 3.2031,
+      "batches": {
+        "B1": {
+          "rel_l2": 0.000363,
+          "cosine": 1.0
+        },
+        "B3": {
+          "rel_l2": 0.000361,
+          "cosine": 1.0
+        },
+        "B12": {
+          "rel_l2": 0.000408,
+          "cosine": 0.999999
+        }
+      }
+    },
+    {
+      "M": 256,
+      "K": 4096,
+      "K_pad": 4096,
+      "bias": false,
+      "lora_rank": 0,
+      "bpw": 3.2031,
+      "batches": {
+        "B1": {
+          "rel_l2": 0.000281,
+          "cosine": 1.0
+        },
+        "B3": {
+          "rel_l2": 0.000298,
+          "cosine": 1.0
+        },
+        "B12": {
+          "rel_l2": 0.000353,
+          "cosine": 1.0
+        }
+      }
+    },
+    {
+      "M": 257,
+      "K": 384,
+      "K_pad": 512,
+      "bias": false,
+      "lora_rank": 0,
+      "bpw": 4.2708,
+      "batches": {
+        "B1": {
+          "rel_l2": 0.000296,
+          "cosine": 1.0
+        },
+        "B3": {
+          "rel_l2": 0.000292,
+          "cosine": 1.0
+        },
+        "B12": {
+          "rel_l2": 0.000351,
+          "cosine": 1.0
+        }
+      }
+    },
+    {
+      "M": 257,
+      "K": 384,
+      "K_pad": 512,
+      "bias": true,
+      "lora_rank": 0,
+      "bpw": 4.2708,
+      "batches": {
+        "B1": {
+          "rel_l2": 0.00037,
+          "cosine": 1.0
+        },
+        "B3": {
+          "rel_l2": 0.000346,
+          "cosine": 1.0
+        },
+        "B12": {
+          "rel_l2": 0.000407,
+          "cosine": 1.0
+        }
+      }
+    },
+    {
+      "M": 256,
+      "K": 640,
+      "K_pad": 768,
+      "bias": false,
+      "lora_rank": 0,
+      "bpw": 3.8438,
+      "batches": {
+        "B1": {
+          "rel_l2": 0.000283,
+          "cosine": 1.0
+        },
+        "B3": {
+          "rel_l2": 0.000296,
+          "cosine": 1.0
+        },
+        "B12": {
+          "rel_l2": 0.000362,
+          "cosine": 1.0
+        }
+      }
+    },
+    {
+      "M": 256,
+      "K": 640,
+      "K_pad": 768,
+      "bias": true,
+      "lora_rank": 0,
+      "bpw": 3.8438,
+      "batches": {
+        "B1": {
+          "rel_l2": 0.000371,
+          "cosine": 1.0
+        },
+        "B3": {
+          "rel_l2": 0.000353,
+          "cosine": 1.0
+        },
+        "B12": {
+          "rel_l2": 0.000408,
+          "cosine": 1.0
+        }
+      }
+    },
+    {
+      "M": 256,
+      "K": 1100,
+      "K_pad": 1280,
+      "bias": false,
+      "lora_rank": 0,
+      "bpw": 3.7273,
+      "batches": {
+        "B1": {
+          "rel_l2": 0.000286,
+          "cosine": 1.0
+        },
+        "B3": {
+          "rel_l2": 0.000287,
+          "cosine": 1.0
+        },
+        "B12": {
+          "rel_l2": 0.000354,
+          "cosine": 1.0
+        }
+      }
+    },
+    {
+      "M": 256,
+      "K": 1100,
+      "K_pad": 1280,
+      "bias": true,
+      "lora_rank": 0,
+      "bpw": 3.7273,
+      "batches": {
+        "B1": {
+          "rel_l2": 0.000353,
+          "cosine": 1.0
+        },
+        "B3": {
+          "rel_l2": 0.000362,
+          "cosine": 1.0
+        },
+        "B12": {
+          "rel_l2": 0.000426,
+          "cosine": 1.0
+        }
+      }
+    },
+    {
+      "M": 256,
+      "K": 384,
+      "K_pad": 512,
+      "bias": true,
+      "lora_rank": 4,
+      "bpw": 4.7708,
+      "batches": {
+        "B1": {
+          "rel_l2": 0.000453,
+          "cosine": 1.0
+        },
+        "B3": {
+          "rel_l2": 0.00044,
+          "cosine": 1.0
+        },
+        "B12": {
+          "rel_l2": 0.000456,
+          "cosine": 1.0
+        }
+      }
+    }
+  ],
+  "fast_int4_lm_head_parity": [
+    {
+      "M": 2048,
+      "K": 2560,
+      "K_pad": 2560,
+      "bias": false,
+      "bpw": 4.25,
+      "rel_l2": {
+        "B1": 0.000208,
+        "B3": 0.000205,
+        "B12": 0.000301
+      }
+    },
+    {
+      "M": 513,
+      "K": 384,
+      "K_pad": 512,
+      "bias": true,
+      "bpw": 5.6667,
+      "rel_l2": {
+        "B1": 0.000282,
+        "B3": 0.000289,
+        "B12": 0.00029
+      }
+    }
+  ],
+  "rotated_gptq_gpu": {
+    "k512": {
+      "zero_shot_rel_l2": 0.152141,
+      "rotated_gptq_rel_l2": 0.039106,
+      "b1_kernel_parity_rel_l2": 0.000317,
+      "zero_extra_bytes": true
+    },
+    "k384_odd": {
+      "zero_shot_rel_l2": 0.148821,
+      "rotated_gptq_rel_l2": 0.027068,
+      "b1_kernel_parity_rel_l2": 0.00035,
+      "zero_extra_bytes": true
+    }
+  },
+  "moe_3d_gpu": {
+    "bpw": 3.203125,
+    "routed_kernel_parity_rel_l2": 0.00036,
+    "passed": true
+  },
+  "tied_int4_embedding_gpu": {
+    "gemma2_shared_cuda_ptr": true,
+    "tied_embeddings_int4_shared": true,
+    "passed": true
+  },
+  "multimodal_qwen35_gpu": {
+    "auto_model_class": "AutoModelForImageTextToText",
+    "text_only_class": "AutoModelForCausalLM",
+    "quantized_layers_full": 21,
+    "quantized_layers_text_only": 15,
+    "full_vs_text_only_rel_l2": 0.0,
+    "passed": true
+  },
+  "cli_real_workspace_profiles": {
+    "auto": {
+      "profile": "v4.1",
+      "weights_dir": "vida_v4_cal_v2",
+      "embed_file": "embed_and_norm_int4_v4.pt",
+      "using_calibrated_embed": true
+    },
+    "v4": {
+      "profile": "v4.1",
+      "weights_dir": "vida_v4_cal_v2",
+      "embed_file": "embed_and_norm_int4_v4.pt",
+      "using_calibrated_embed": true
+    },
+    "v3": {
+      "profile": "v3",
+      "weights_dir": "vida_v3",
+      "embed_file": "embed_and_norm_int4.pt",
+      "using_calibrated_embed": false
+    }
+  },
+  "hf_architectures": {
+    "llama": {
+      "model_class": "LlamaForCausalLM",
+      "hidden_size": 512,
+      "intermediate_size": 1280,
+      "tie_word_embeddings": false,
+      "num_e2b_quantized": 14,
+      "num_int4_quantized": 1,
+      "e2b_bpw": 3.2031,
+      "quantized_bpw": 3.2507,
+      "compression_ratio_vs_fp16": 4.199,
+      "forward_rel_l2_vs_fp32_ref": 0.001005,
+      "forward_cosine_vs_fp32_ref": 0.999999,
+      "reload_rel_l2": 0.0,
+      "generate_tokens_shape": [
+        1,
+        12
+      ],
+      "generate_reload_exact_match": true,
+      "passed": true
+    },
+    "qwen2": {
+      "model_class": "Qwen2ForCausalLM",
+      "hidden_size": 512,
+      "intermediate_size": 1280,
+      "tie_word_embeddings": false,
+      "num_e2b_quantized": 14,
+      "num_int4_quantized": 1,
+      "e2b_bpw": 3.2031,
+      "quantized_bpw": 3.2507,
+      "compression_ratio_vs_fp16": 4.199,
+      "forward_rel_l2_vs_fp32_ref": 0.001086,
+      "forward_cosine_vs_fp32_ref": 0.999999,
+      "reload_rel_l2": 0.0,
+      "generate_tokens_shape": [
+        1,
+        12
+      ],
+      "generate_reload_exact_match": true,
+      "passed": true
+    },
+    "gemma2": {
+      "model_class": "Gemma2ForCausalLM",
+      "hidden_size": 512,
+      "intermediate_size": 1024,
+      "tie_word_embeddings": true,
+      "num_e2b_quantized": 14,
+      "num_int4_quantized": 1,
+      "e2b_bpw": 3.2031,
+      "quantized_bpw": 3.2582,
+      "compression_ratio_vs_fp16": 4.096,
+      "forward_rel_l2_vs_fp32_ref": 0.001247,
+      "forward_cosine_vs_fp32_ref": 0.999999,
+      "reload_rel_l2": 0.0,
+      "generate_tokens_shape": [
+        1,
+        12
+      ],
+      "generate_reload_exact_match": true,
+      "passed": true
+    },
+    "mistral_nemotron": {
+      "model_class": "MistralForCausalLM",
+      "hidden_size": 512,
+      "intermediate_size": 1280,
+      "tie_word_embeddings": false,
+      "num_e2b_quantized": 14,
+      "num_int4_quantized": 1,
+      "e2b_bpw": 3.2031,
+      "quantized_bpw": 3.2507,
+      "compression_ratio_vs_fp16": 4.199,
+      "forward_rel_l2_vs_fp32_ref": 0.001005,
+      "forward_cosine_vs_fp32_ref": 0.999999,
+      "reload_rel_l2": 0.0,
+      "generate_tokens_shape": [
+        1,
+        12
+      ],
+      "generate_reload_exact_match": true,
+      "passed": true
+    },
+    "llama_odd_dims": {
+      "model_class": "LlamaForCausalLM",
+      "hidden_size": 384,
+      "intermediate_size": 640,
+      "tie_word_embeddings": false,
+      "num_e2b_quantized": 14,
+      "num_int4_quantized": 1,
+      "e2b_bpw": 4.178,
+      "quantized_bpw": 4.2971,
+      "compression_ratio_vs_fp16": 3.094,
+      "forward_rel_l2_vs_fp32_ref": 0.000942,
+      "forward_cosine_vs_fp32_ref": 0.999999,
+      "reload_rel_l2": 0.0,
+      "generate_tokens_shape": [
+        1,
+        12
+      ],
+      "generate_reload_exact_match": true,
+      "passed": true
+    }
+  },
+  "streaming_safetensors_gpu": {
+    "quantized_layers": 15,
+    "quantized_bpw": 3.2582,
+    "rel_l2_vs_inplace": 0.0,
+    "generate_exact_match": true
+  },
+  "real_qwen35_4b_live_weights": {
+    "model.language_model.layers.0.mlp.down_proj.weight": {
+      "shape": [
+        2560,
+        9216
+      ],
+      "bpw": 3.203125,
+      "compressed_mib": 9.009,
+      "compress_s": 8.21,
+      "kernel_parity_b1_rel_l2": 0.00029,
+      "kernel_parity_b12_rel_l2": 0.000427,
+      "vs_bf16_b1_rel_l2": 0.144622,
+      "vs_bf16_b1_cosine": 0.989491,
+      "b1_gemv_ms": 0.1643,
+      "b1_effective_bw_gbps": 57.5
+    },
+    "model.language_model.layers.0.linear_attn.in_proj_qkv.weight": {
+      "shape": [
+        8192,
+        2560
+      ],
+      "bpw": 3.203125,
+      "compressed_mib": 8.008,
+      "compress_s": 8.654,
+      "kernel_parity_b1_rel_l2": 0.000271,
+      "kernel_parity_b12_rel_l2": 0.000354,
+      "vs_bf16_b1_rel_l2": 0.132764,
+      "vs_bf16_b1_cosine": 0.991152,
+      "b1_gemv_ms": 0.1342,
+      "b1_effective_bw_gbps": 62.56
+    },
+    "model.language_model.layers.3.self_attn.q_proj.weight": {
+      "shape": [
+        8192,
+        2560
+      ],
+      "bpw": 3.203125,
+      "compressed_mib": 8.008,
+      "compress_s": 8.502,
+      "kernel_parity_b1_rel_l2": 0.000295,
+      "kernel_parity_b12_rel_l2": 0.000357,
+      "vs_bf16_b1_rel_l2": 0.149686,
+      "vs_bf16_b1_cosine": 0.988733,
+      "b1_gemv_ms": 0.1342,
+      "b1_effective_bw_gbps": 62.56
+    },
+    "model.language_model.embed_tokens.weight[:8192]": {
+      "shape": [
+        8192,
+        2560
+      ],
+      "format": "vida_int4",
+      "bpw": 4.25,
+      "compressed_mib": 10.625,
+      "kernel_parity_b1_rel_l2": 0.000207,
+      "vs_bf16_b1_rel_l2": 0.099658,
+      "vs_bf16_b1_cosine": 0.995071,
+      "b1_gemv_ms": 0.0982,
+      "b1_effective_bw_gbps": 113.45
+    }
+  },
+  "vram_after": {
+    "torch_allocated_mib": 9.48,
+    "torch_max_allocated_mib": 520.28,
+    "torch_reserved_mib": 26.0,
+    "torch_max_reserved_mib": 658.0,
+    "nvidia_smi_free_mib": 3631,
+    "nvidia_smi_used_mib": 305,
+    "power_draw_w": 11.64,
+    "temperature_c": 55
+  },
+  "all_passed": true
+}

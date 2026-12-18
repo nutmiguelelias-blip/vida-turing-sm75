@@ -1,10 +1,13 @@
 """
-vida_server.py - Servidor local nativo OpenAI-compatible + Web UI offline para VIDA-Turing v3 (GTX 1650 sm_75).
+vida_server.py - Servidor local nativo OpenAI-compatible + Web UI offline para VIDA-Turing v0.4.2 (GTX 1650 sm_75).
+
+Por defecto (`--profile auto`), carga el mejor checkpoint completo disponible (`vida_v4_cal_v2` / `vida_v4` ANTIVIDA-B256,
+0 bytes extra, formato `vida_e2b` sobre `vida_turing_v3_sm75.cubin`), con fallback automatico a `compressed_qwen35_4b/vida_v3`.
 
 Endpoints:
   GET  /                      -> Interfaz web local oscura con streaming y telemetria GTX 1650 en vivo
-  GET  /health                -> Estado GPU, modo (resident_full / streaming_guarded), VRAM, W, C
-  GET  /v1/models             -> Lista OpenAI-compatible (vida-turing-v3-qwen3.5-4b)
+  GET  /health                -> Estado GPU, version (0.4.2), perfil activo, modo, VRAM, W, C
+  GET  /v1/models             -> Lista OpenAI-compatible (vida-turing-v4.1/v4/v3-qwen3.5-4b)
   POST /v1/chat/completions   -> API OpenAI Chat Completions (stream=true SSE y stream=false JSON)
 """
 
@@ -19,16 +22,18 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from gpu_guard import WORKSPACE_DIR, query_nvidia_smi, vram_snapshot
+from vida_cli import __version__, resolve_vida_checkpoint
 from chat_vida_v3 import VidaV3ChatEngine
 
-MODEL_ID = "vida-turing-v3-qwen3.5-4b"
+MODEL_ID = "vida-turing-v4-qwen3.5-4b"
+LEGACY_MODEL_ID = "vida-turing-v3-qwen3.5-4b"
 
 WEB_UI_HTML = r"""<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>VIDA-Turing v3 · GTX 1650 Local AI</title>
+<title>VIDA-Turing __PROFILE__ · GTX 1650 Local AI</title>
 <style>
   :root { --bg:#0b0f14; --panel:#121922; --border:#1f2b3a; --accent:#76b900; --text:#e6edf3; --muted:#8b9bb0; }
   * { box-sizing:border-box; }
@@ -54,7 +59,7 @@ WEB_UI_HTML = r"""<!DOCTYPE html>
 </head>
 <body>
 <header>
-  <div class="brand"><span class="dot"></span>VIDA-Turing v3 · Qwen3.5-4B (GTX 1650 sm_75)</div>
+  <div class="brand"><span class="dot"></span>VIDA-Turing __PROFILE__ · Qwen3.5-4B (GTX 1650 sm_75)</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
     <span class="pill" id="gpuPill">Cargando GPU...</span>
     <span class="pill">OpenAI API: <strong>/v1/chat/completions</strong></span>
@@ -123,7 +128,7 @@ async function send() {
     const resp = await fetch('/v1/chat/completions', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({model:'vida-turing-v3-qwen3.5-4b', messages:history, stream:true, max_tokens:220, temperature:0.6})
+      body: JSON.stringify({model:'__MODEL_ID__', messages:history, stream:true, max_tokens:220, temperature:0.6})
     });
     const reader = resp.body.getReader();
     const decoder = new TextDecoder();
@@ -175,6 +180,9 @@ inputEl.addEventListener('keydown', (e) => {
 
 
 def make_handler(engine: VidaV3ChatEngine, lock: threading.Lock):
+    active_profile = getattr(engine, "profile_label", "v4")
+    active_model_id = f"vida-turing-{active_profile}-qwen3.5-4b"
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, fmt, *args):
             pass
@@ -197,7 +205,12 @@ def make_handler(engine: VidaV3ChatEngine, lock: threading.Lock):
 
         def do_GET(self):
             if self.path == "/" or self.path.startswith("/?"):
-                data = WEB_UI_HTML.encode("utf-8")
+                html = (
+                    WEB_UI_HTML
+                    .replace("__PROFILE__", active_profile)
+                    .replace("__MODEL_ID__", active_model_id)
+                )
+                data = html.encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.send_header("Content-Length", str(len(data)))
@@ -207,7 +220,11 @@ def make_handler(engine: VidaV3ChatEngine, lock: threading.Lock):
                 tel = query_nvidia_smi()
                 self._send_json(200, {
                     "status": "ok",
-                    "model": MODEL_ID,
+                    "version": __version__,
+                    "model": active_model_id,
+                    "profile": active_profile,
+                    "weights_dir": getattr(engine, "weights_dir", None),
+                    "embed_path": getattr(engine, "embed_path", None),
                     "mode": engine.guard["mode"],
                     "gpu": {
                         "name": tel.name,
@@ -219,14 +236,23 @@ def make_handler(engine: VidaV3ChatEngine, lock: threading.Lock):
                     },
                 })
             elif self.path == "/v1/models":
+                models_list = [{
+                    "id": active_model_id,
+                    "object": "model",
+                    "created": 1797500000,
+                    "owned_by": "vida-turing-sm75",
+                }]
+                for alias_id in (MODEL_ID, LEGACY_MODEL_ID):
+                    if all(m["id"] != alias_id for m in models_list):
+                        models_list.append({
+                            "id": alias_id,
+                            "object": "model",
+                            "created": 1797500000,
+                            "owned_by": "vida-turing-sm75",
+                        })
                 self._send_json(200, {
                     "object": "list",
-                    "data": [{
-                        "id": MODEL_ID,
-                        "object": "model",
-                        "created": 1797500000,
-                        "owned_by": "vida-turing-sm75",
-                    }],
+                    "data": models_list,
                 })
             else:
                 self._send_json(404, {"error": "not found"})
@@ -259,7 +285,7 @@ def make_handler(engine: VidaV3ChatEngine, lock: threading.Lock):
                         "id": cid,
                         "object": "chat.completion",
                         "created": created,
-                        "model": MODEL_ID,
+                        "model": active_model_id,
                         "choices": [{
                             "index": 0,
                             "message": {"role": "assistant", "content": stats["text"]},
@@ -286,7 +312,7 @@ def make_handler(engine: VidaV3ChatEngine, lock: threading.Lock):
                                 "id": cid,
                                 "object": "chat.completion.chunk",
                                 "created": created,
-                                "model": MODEL_ID,
+                                "model": active_model_id,
                                 "choices": [{"index": 0, "delta": {"content": payload}, "finish_reason": None}],
                             }
                             self.wfile.write(f"data: {json.dumps(chunk, ensure_ascii=False)}\n\n".encode("utf-8"))
@@ -296,7 +322,7 @@ def make_handler(engine: VidaV3ChatEngine, lock: threading.Lock):
                                 "id": cid,
                                 "object": "chat.completion.chunk",
                                 "created": created,
-                                "model": MODEL_ID,
+                                "model": active_model_id,
                                 "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}],
                                 "vida_stats": payload,
                             }
@@ -309,20 +335,47 @@ def make_handler(engine: VidaV3ChatEngine, lock: threading.Lock):
     return Handler
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Servidor local OpenAI-compatible + Web UI de VIDA-Turing v3")
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=f"Servidor local OpenAI-compatible + Web UI de VIDA-Turing v{__version__}")
+    parser.add_argument("--version", action="version", version=f"VIDA-Turing Server v{__version__}")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=11435)
-    parser.add_argument("--v3-dir", default=os.path.join(WORKSPACE_DIR, "compressed_qwen35_4b", "vida_v3"))
+    parser.add_argument(
+        "--profile",
+        choices=("auto", "v4.1", "v4", "antivida", "v3"),
+        default="auto",
+        help="Perfil de pesos: auto (prefiere vida_v4_cal_v2 / vida_v4 con fallback a vida_v3), v4.1, v4, antivida, o v3",
+    )
+    parser.add_argument("--weights-dir", default=None, help="Directorio explicito de capas comprimidas (anula --profile)")
+    parser.add_argument("--v3-dir", default=None, help="Alias legado de --weights-dir (compatibilidad v3)")
+    parser.add_argument("--embed-path", default=None, help="Ruta explicita a embed_and_norm_int4.pt")
     parser.add_argument("--force-streaming", action="store_true")
+    return parser
+
+
+def main():
+    parser = build_arg_parser()
     args = parser.parse_args()
 
-    engine = VidaV3ChatEngine(args.v3_dir, force_streaming=args.force_streaming)
+    chosen_dir = args.weights_dir or args.v3_dir
+    ckpt = resolve_vida_checkpoint(
+        profile=args.profile,
+        weights_dir=chosen_dir,
+        embed_path=args.embed_path,
+    )
+    engine = VidaV3ChatEngine(
+        v3_dir=ckpt["weights_dir"],
+        force_streaming=args.force_streaming,
+        profile=args.profile,
+        embed_path=ckpt["embed_path"],
+    )
     lock = threading.Lock()
     srv = ThreadingHTTPServer((args.host, args.port), make_handler(engine, lock))
-    print(f"\n[VIDA-Turing v3 Server] Web UI:  http://{args.host}:{args.port}")
-    print(f"[VIDA-Turing v3 Server] OpenAI:  http://{args.host}:{args.port}/v1/chat/completions")
-    print("[VIDA-Turing v3 Server] Pulsa Ctrl+C para detener.\n")
+    print(f"\n[VIDA-Turing v{__version__} ({engine.profile_label}) Server] Weights: {engine.weights_dir}")
+    print(f"[VIDA-Turing v{__version__} ({engine.profile_label}) Server] Embed:   {engine.embed_path}")
+    print(f"[VIDA-Turing v{__version__} ({engine.profile_label}) Server] Web UI:  http://{args.host}:{args.port}")
+    print(f"[VIDA-Turing v{__version__} ({engine.profile_label}) Server] OpenAI:  http://{args.host}:{args.port}/v1/chat/completions")
+    print(f"[VIDA-Turing v{__version__} ({engine.profile_label}) Server] Pulsa Ctrl+C para detener.\n")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

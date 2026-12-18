@@ -39,15 +39,31 @@ from transformers.models.qwen3_5.modeling_qwen3_5 import (
 
 hf_logging.set_verbosity_error()
 
+from vida_cli import resolve_vida_checkpoint
 from vida_turing_1650 import _load_qwen35_index_and_config
 from vida_turing_v2 import FastInt4LmHead, FastQwen35RMSNorm, int4_dequant_rows
 from vida_turing_v3 import _release_layer_v3_vram, load_layer_v3_to_gpu
 
 
 class VidaV3ChatEngine:
-    """Motor interactivo VIDA-Turing v3 (E2b + FWHT_256 + INT4 embed/lm_head) con streaming token-a-token."""
+    """Motor interactivo VIDA-Turing v3/v0.4 (E2b + FWHT_256 + INT4 embed/lm_head) con streaming token-a-token."""
 
-    def __init__(self, v3_dir: str, force_streaming: bool = False):
+    def __init__(
+        self,
+        v3_dir: str | None = None,
+        force_streaming: bool = False,
+        profile: str = "auto",
+        embed_path: str | None = None,
+    ):
+        self.checkpoint_info = resolve_vida_checkpoint(
+            profile=profile, weights_dir=v3_dir, embed_path=embed_path
+        )
+        v3_dir = self.checkpoint_info["weights_dir"]
+        emb_path = self.checkpoint_info["embed_path"]
+        self.weights_dir = v3_dir
+        self.embed_path = emb_path
+        self.profile_label = self.checkpoint_info["profile"]
+
         self.guard = init_guarded_cuda(free_threshold_mib=999999 if force_streaming else 2800, verbose=True)
         self.is_resident = (self.guard["mode"] == "resident_full")
         self.dev = torch.device("cuda:0")
@@ -58,9 +74,8 @@ class VidaV3ChatEngine:
         self.n_layers = self.text_cfg.num_hidden_layers
         self.tok = AutoTokenizer.from_pretrained(snapshot_dir, local_files_only=True)
 
-        emb_path = os.path.join(WORKSPACE_DIR, "compressed_qwen35_4b", "vida", "embed_and_norm_int4.pt")
         assert os.path.exists(emb_path), f"Falta {emb_path}"
-        assert os.path.exists(os.path.join(v3_dir, "layer_00.pt")), f"Faltan capas v3 en {v3_dir}"
+        assert os.path.exists(os.path.join(v3_dir, "layer_00.pt")), f"Faltan capas en {v3_dir}"
 
         t0 = time.perf_counter()
         emb_dict = torch.load(emb_path, map_location="cpu", weights_only=False)
@@ -99,7 +114,8 @@ class VidaV3ChatEngine:
         self.pos_buf = torch.zeros((4, 1, 1), device=self.dev, dtype=torch.long)
         vs = vram_snapshot()
         print(
-            f"[VIDA-Turing v3 LISTO] modo={self.guard['mode']} | carga={time.perf_counter()-t0:.2f}s | "
+            f"[VIDA-Turing {self.profile_label} LISTO] weights={os.path.basename(self.weights_dir)} | "
+            f"embed={os.path.basename(self.embed_path)} | modo={self.guard['mode']} | carga={time.perf_counter()-t0:.2f}s | "
             f"VRAM PyTorch={vs['torch_allocated_mib']} MiB | GPU libre={vs['nvidia_smi_free_mib']} MiB | "
             f"{vs['power_draw_w']:.1f}W {vs['temperature_c']}C"
         )
@@ -281,9 +297,17 @@ class VidaV3ChatEngine:
         return stats
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Chat local en vivo con Qwen3.5-4B sobre VIDA-Turing v3 (GTX 1650)")
-    parser.add_argument("--v3-dir", default=os.path.join(WORKSPACE_DIR, "compressed_qwen35_4b", "vida_v3"))
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Chat local en vivo con Qwen3.5-4B sobre VIDA-Turing v0.4.2 / v3 (GTX 1650)")
+    parser.add_argument(
+        "--profile",
+        choices=("auto", "v4.1", "v4", "antivida", "v3"),
+        default="auto",
+        help="Perfil de pesos: auto (prefiere vida_v4_cal_v2 / vida_v4 con fallback a vida_v3), v4.1, v4, antivida, o v3",
+    )
+    parser.add_argument("--weights-dir", default=None, help="Directorio explicito de capas comprimidas (anula --profile)")
+    parser.add_argument("--v3-dir", default=None, help="Alias legado de --weights-dir (compatibilidad v3)")
+    parser.add_argument("--embed-path", default=None, help="Ruta explicita a embed_and_norm_int4[_v4].pt")
     parser.add_argument("--prompt", type=str, default=None, help="Ejecuta un solo prompt y sale")
     parser.add_argument("--system", type=str, default="Eres un asistente tecnico claro, util y conciso.")
     parser.add_argument("--max-new-tokens", type=int, default=160)
@@ -292,13 +316,24 @@ def main():
     parser.add_argument("--greedy", action="store_true")
     parser.add_argument("--think", action="store_true", help="Activa modo razonamiento <think> de Qwen3.5")
     parser.add_argument("--force-streaming", action="store_true", help="Fuerza <= 730 MiB VRAM")
+    return parser
+
+
+def main():
+    parser = build_arg_parser()
     args = parser.parse_args()
 
-    engine = VidaV3ChatEngine(args.v3_dir, force_streaming=args.force_streaming)
+    chosen_dir = args.weights_dir or args.v3_dir
+    engine = VidaV3ChatEngine(
+        v3_dir=chosen_dir,
+        force_streaming=args.force_streaming,
+        profile=args.profile,
+        embed_path=args.embed_path,
+    )
 
     if args.prompt is not None:
         ids = engine.format_prompt(args.prompt, args.system, enable_thinking=args.think)
-        print("\n[Qwen3.5-4B · VIDA-Turing v3]")
+        print(f"\n[Qwen3.5-4B · VIDA-Turing {engine.profile_label}]")
         stats = engine.generate(ids, max_new_tokens=args.max_new_tokens, temp=args.temp, top_p=args.top_p, greedy=args.greedy, stream_stdout=True)
         print(
             f"\n[{stats['mode']} | {stats['generated_tokens']} tokens | prefill {stats['prefill_ms']} ms | "
@@ -307,7 +342,7 @@ def main():
         )
         return
 
-    print("\n=== Chat Local Qwen3.5-4B · VIDA-Turing v3 (GTX 1650 sm_75) ===")
+    print(f"\n=== Chat Local Qwen3.5-4B · VIDA-Turing {engine.profile_label} (GTX 1650 sm_75) ===")
     print("Escribe tu pregunta y pulsa Enter. Escribe 'salir' o Ctrl+C para terminar.\n")
     while True:
         try:
@@ -321,7 +356,7 @@ def main():
             print("Hasta luego.")
             break
         ids = engine.format_prompt(user_msg, args.system, enable_thinking=args.think)
-        sys.stdout.write("VIDA-v3> ")
+        sys.stdout.write(f"VIDA-{engine.profile_label}> ")
         sys.stdout.flush()
         stats = engine.generate(ids, max_new_tokens=args.max_new_tokens, temp=args.temp, top_p=args.top_p, greedy=args.greedy, stream_stdout=True)
         print(

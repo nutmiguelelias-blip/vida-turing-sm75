@@ -16,7 +16,8 @@ compressed_qwen35_4b/
 *.npy
 *.npz
 
-# Compiled binaries (reproducible from .cu and .c sources)
+# Compiled binaries and compiler cache (reproducible from .cu and .c sources)
+kernels/cache/
 *.cubin
 *.ptx
 *.dll
@@ -34,5 +35,9 @@ fe_bose_hadamard/caja-01/0*
 fe_bose_hadamard/caja-01/quant_methods.py
 fe_bose_hadamard/caja-01/fwht_bench.*
 fe_bose_hadamard/registro.txt
+avalanchas/
+avalancha_runner_agy.py
+RELEVO-V041-Y-AVALANCHA.md
 MISION-NVIDIA-1650.md
+*.tmp
 *.log

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vida-turing-sm75"
-version = "0.3.0"
-description = "VIDA-Turing v3: Open-source 3-bit/4-bit fused CUDA sm_75 (NVIDIA Turing / GTX 1650) compression and inference engine with FWHT_256 + E2b"
+version = "0.4.2"
+description = "VIDA-Turing v0.4.2: Open-source 3-bit/4-bit fused CUDA compression & inference engine (E2b + FWHT_256 + ANTIVIDA-B256 + Rotated-GPTQ/Schur-CD, Lean 4 formal proof, generic HuggingFace adapter, multi-arch sm_75/86/89/90)"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
@@ -42,16 +42,32 @@ dependencies = [
 ]
 
 [project.scripts]
+vida = "vida_cli:main"
 vida-turing-v1 = "vida_turing_1650:main"
 vida-turing-v2 = "vida_turing_v2:main"
 vida-turing-v3 = "vida_turing_v3:main"
+vida-turing-v4 = "vida_turing_v4:main"
+vida-v4-calibrate = "vida_v41_calibrate:main"
+vida-hf-adapter = "vida_hf_adapter:main"
+vida-compiler = "vida_compiler:main"
 
 [tool.setuptools]
 py-modules = [
     "gpu_guard",
+    "vida_compiler",
+    "vida_hf_adapter",
     "vida_turing_1650",
     "vida_turing_v2",
     "vida_turing_v3",
+    "vida_turing_v4",
+    "vida_v4_calibrate",
+    "vida_v41_calibrate",
+    "vida_v41_corpus",
+    "vida_cli",
+    "chat_vida_v3",
+    "vida_server",
+    "audit_vida_v04",
+    "bench_sm75_and_audit",
     "bench_v2_vs_v1_sm75",
     "qwen4_range_audit",
     "profile_decode_sm75",

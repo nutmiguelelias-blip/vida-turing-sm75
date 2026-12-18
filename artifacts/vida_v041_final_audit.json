@@ -1,0 +1,734 @@
+{
+  "audit_target": "VIDA-Turing v0.4.1 Final Sign-Off (vida_v4_cal_v2 + embed_and_norm_int4_v4.pt + Phase 4B HF Adapter & CLI)",
+  "auditor": "@auditor",
+  "last_updated_utc": "2026-12-18T06:47:51Z",
+  "task1_forensic_bytes_and_integrity": {
+    "all_checks_passed": true,
+    "layers_v3_actual_bytes": 1437241344,
+    "layers_v41_actual_bytes": 1437241344,
+    "delta_layers_bytes": 0,
+    "embed_orig_actual_bytes": 337720320,
+    "embed_v4_actual_bytes": 337720320,
+    "delta_embed_bytes": 0,
+    "global_tables_bytes": 112,
+    "total_text_v3_bytes": 1774961776,
+    "total_text_v41_bytes": 1774961776,
+    "delta_total_text_bytes": 0,
+    "total_text_v41_gib": 1.6531,
+    "matches_v41_manifest_exact": true,
+    "matches_v3_manifest_exact": true,
+    "on_disk_pt_bytes_v3": 1437596448,
+    "on_disk_pt_bytes_v41": 1437596448,
+    "v3_manifest_sha256": "31b3f2ab97060fd35b95212e62c94310f6496f185a41bc4998db706eee96e3a5",
+    "numerical_integrity": {
+      "v41_layers_nan_count": 0,
+      "v41_layers_inf_count": 0,
+      "embed_v4_nan_count": 0,
+      "embed_v4_inf_count": 0,
+      "layer_mismatches": [],
+      "embed_mismatches": [],
+      "item_byte_discrepancies": [],
+      "per_layer_deltas_all_zero": true
+    },
+    "weight_change_forensics_v41_vs_v3": {
+      "e2b_matrices_inspected": 200,
+      "packed_int3_changed_pct": 74.383,
+      "scales_s1_changed_pct": 99.245,
+      "tile_sel_changed_pct": 96.686,
+      "ladder_idx_changed_pct": 83.345,
+      "raw_tensors_total": 224,
+      "raw_tensors_bit_identical": 224,
+      "raw_tensors_modified": [],
+      "embed_int4_v4_vs_orig": {
+        "packed_int4_words_changed_pct": 72.395,
+        "scales_changed_pct": 99.51,
+        "final_norm_bit_identical": true
+      }
+    }
+  },
+  "task2_leakage_and_dual_benchmark": {
+    "leakage_verification": {
+      "corpus_passages": 128,
+      "total_unique_corpus_tokens": 19738,
+      "min_passage_tokens": 100,
+      "median_passage_tokens": 137,
+      "official_prompts_checked": 4,
+      "heldout_passages_checked": 16,
+      "exact_4gram_overlaps_vs_official": 0,
+      "exact_4gram_overlaps_vs_heldout": 0,
+      "diagnostic_3gram_overlaps_vs_official": 0,
+      "diagnostic_3gram_overlaps_vs_heldout": 9,
+      "zero_4gram_leakage_verified": true
+    },
+    "reproduction_vs_calibrator": {
+      "official_v41_full_ppl_auditor": 41.2134,
+      "official_v41_full_ppl_calibrator": 41.2135,
+      "official_ppl_abs_diff": 0.0001,
+      "heldout_v41_full_ppl_auditor": 9.6968,
+      "heldout_v41_full_ppl_calibrator": 9.6968,
+      "heldout_ppl_abs_diff": 0.0,
+      "exact_reproduction_ok": true
+    },
+    "official_4_prompts": {
+      "ref_bf16_ppl": 39.3609,
+      "v3_full_ppl": 49.2071,
+      "v40_full_ppl": 44.6767,
+      "v41_full_ppl": 41.2134,
+      "v41_orig_int4_ppl": 41.7462,
+      "v41_bf16_embed_diag_ppl": 40.6833,
+      "bf16_gap_closed_v41_pct": 81.19,
+      "v41_full_metrics": {
+        "perplexity": 41.2134,
+        "mean_nll": 3.71876,
+        "token_weighted_perplexity": 47.6714,
+        "token_weighted_mean_nll": 3.86433,
+        "per_passage_nll": [
+          4.74757,
+          3.36074,
+          2.57463,
+          4.19212
+        ],
+        "total_pred_tokens": 89,
+        "vs_ref_last_token": {
+          "mean_kl": 0.07681,
+          "mean_logit_mse": 0.26917,
+          "mean_logit_cosine": 0.974491,
+          "top1_match_rate": 1.0,
+          "top1_in_ref_top5_rate": 1.0
+        }
+      },
+      "v41_orig_int4_metrics": {
+        "perplexity": 41.7462,
+        "mean_nll": 3.73161,
+        "token_weighted_perplexity": 48.5908,
+        "token_weighted_mean_nll": 3.88343,
+        "per_passage_nll": [
+          4.79593,
+          3.35757,
+          2.53519,
+          4.23774
+        ],
+        "total_pred_tokens": 89,
+        "vs_ref_last_token": {
+          "mean_kl": 0.1137,
+          "mean_logit_mse": 0.3053,
+          "mean_logit_cosine": 0.971713,
+          "top1_match_rate": 1.0,
+          "top1_in_ref_top5_rate": 1.0
+        }
+      },
+      "v41_bf16_embed_diag_metrics": {
+        "perplexity": 40.6833,
+        "mean_nll": 3.70582,
+        "token_weighted_perplexity": 47.3953,
+        "token_weighted_mean_nll": 3.85852,
+        "per_passage_nll": [
+          4.78674,
+          3.28272,
+          2.5181,
+          4.23571
+        ],
+        "total_pred_tokens": 89,
+        "vs_ref_last_token": {
+          "mean_kl": 0.07761,
+          "mean_logit_mse": 0.2356,
+          "mean_logit_cosine": 0.977687,
+          "top1_match_rate": 1.0,
+          "top1_in_ref_top5_rate": 1.0
+        }
+      }
+    },
+    "heldout_16_passages": {
+      "ref_bf16_ppl": 9.0068,
+      "ref_bf16_tok_ppl": 5.8366,
+      "v3_full_ppl": 11.4043,
+      "v40_full_ppl": 10.0888,
+      "v41_full_ppl": 9.6968,
+      "v41_full_tok_ppl": 6.1978,
+      "v41_orig_int4_ppl": 9.7199,
+      "v41_bf16_embed_diag_ppl": 9.6063,
+      "bf16_gap_closed_v41_pct": 71.22,
+      "bf16_tok_gap_closed_v41_pct": 71.08,
+      "passages_improved_vs_v3": "15/16",
+      "passages_improved_vs_v40": "13/16",
+      "passages_regressed_vs_v40": [
+        {
+          "id": "en_tech_1_fpga",
+          "v40_ppl": 29.1784,
+          "v41_ppl": 32.3075
+        },
+        {
+          "id": "code_py_2_rk4",
+          "v40_ppl": 1.5086,
+          "v41_ppl": 1.5099
+        },
+        {
+          "id": "math_phys_1_noether",
+          "v40_ppl": 7.2115,
+          "v41_ppl": 7.7405
+        }
+      ],
+      "per_category_comparison": {
+        "english_tech": {
+          "passages": 4,
+          "ref_bf16_ppl": 18.1491,
+          "v3_full_ppl": 26.4344,
+          "v40_full_ppl": 21.3382,
+          "v41_full_ppl": 20.561,
+          "gap_closed_v40_pct": 61.51,
+          "gap_closed_v41_pct": 70.89
+        },
+        "spanish_prose": {
+          "passages": 4,
+          "ref_bf16_ppl": 16.3708,
+          "v3_full_ppl": 21.4258,
+          "v40_full_ppl": 18.8638,
+          "v41_full_ppl": 17.6553,
+          "gap_closed_v40_pct": 50.68,
+          "gap_closed_v41_pct": 74.59
+        },
+        "python_code": {
+          "passages": 2,
+          "ref_bf16_ppl": 1.4468,
+          "v3_full_ppl": 1.5107,
+          "v40_full_ppl": 1.4941,
+          "v41_full_ppl": 1.4822,
+          "gap_closed_v40_pct": 26.09,
+          "gap_closed_v41_pct": 44.63
+        },
+        "cpp_code": {
+          "passages": 2,
+          "ref_bf16_ppl": 1.9771,
+          "v3_full_ppl": 2.183,
+          "v40_full_ppl": 2.0462,
+          "v41_full_ppl": 1.9986,
+          "gap_closed_v40_pct": 66.44,
+          "gap_closed_v41_pct": 89.55
+        },
+        "math_physics": {
+          "passages": 2,
+          "ref_bf16_ppl": 7.8138,
+          "v3_full_ppl": 8.8873,
+          "v40_full_ppl": 8.1055,
+          "v41_full_ppl": 8.2735,
+          "gap_closed_v40_pct": 72.83,
+          "gap_closed_v41_pct": 57.18
+        },
+        "qa_en": {
+          "passages": 1,
+          "ref_bf16_ppl": 14.7655,
+          "v3_full_ppl": 17.2346,
+          "v40_full_ppl": 17.0703,
+          "v41_full_ppl": 15.6331,
+          "gap_closed_v40_pct": 6.65,
+          "gap_closed_v41_pct": 64.86
+        },
+        "qa_es": {
+          "passages": 1,
+          "ref_bf16_ppl": 32.6276,
+          "v3_full_ppl": 53.7342,
+          "v40_full_ppl": 41.8621,
+          "v41_full_ppl": 37.4692,
+          "gap_closed_v40_pct": 56.25,
+          "gap_closed_v41_pct": 77.06
+        }
+      },
+      "per_passage_comparison": [
+        {
+          "id": "en_tech_1_fpga",
+          "category": "english_tech",
+          "tokens": 68,
+          "ref_bf16_ppl": 28.4882,
+          "v3_full_ppl": 36.4408,
+          "v40_full_ppl": 29.1784,
+          "v41_full_ppl": 32.3075,
+          "delta_v41_vs_v3_ppl": -4.1333,
+          "delta_v41_vs_v40_ppl": 3.1291
+        },
+        {
+          "id": "en_tech_2_crispr",
+          "category": "english_tech",
+          "tokens": 72,
+          "ref_bf16_ppl": 14.157,
+          "v3_full_ppl": 21.7217,
+          "v40_full_ppl": 18.2557,
+          "v41_full_ppl": 16.0002,
+          "delta_v41_vs_v3_ppl": -5.7215,
+          "delta_v41_vs_v40_ppl": -2.2556
+        },
+        {
+          "id": "en_tech_3_orbital",
+          "category": "english_tech",
+          "tokens": 74,
+          "ref_bf16_ppl": 14.7205,
+          "v3_full_ppl": 24.2103,
+          "v40_full_ppl": 16.7177,
+          "v41_full_ppl": 15.9615,
+          "delta_v41_vs_v3_ppl": -8.2488,
+          "delta_v41_vs_v40_ppl": -0.7562
+        },
+        {
+          "id": "en_tech_4_microfluidics",
+          "category": "english_tech",
+          "tokens": 80,
+          "ref_bf16_ppl": 18.2753,
+          "v3_full_ppl": 25.4799,
+          "v40_full_ppl": 23.2804,
+          "v41_full_ppl": 21.6607,
+          "delta_v41_vs_v3_ppl": -3.8192,
+          "delta_v41_vs_v40_ppl": -1.6196
+        },
+        {
+          "id": "es_prose_1_oceanografia",
+          "category": "spanish_prose",
+          "tokens": 91,
+          "ref_bf16_ppl": 8.9458,
+          "v3_full_ppl": 13.6725,
+          "v40_full_ppl": 10.486,
+          "v41_full_ppl": 9.8586,
+          "delta_v41_vs_v3_ppl": -3.814,
+          "delta_v41_vs_v40_ppl": -0.6274
+        },
+        {
+          "id": "es_prose_2_pergaminos",
+          "category": "spanish_prose",
+          "tokens": 92,
+          "ref_bf16_ppl": 15.7429,
+          "v3_full_ppl": 20.3372,
+          "v40_full_ppl": 17.8075,
+          "v41_full_ppl": 17.3767,
+          "delta_v41_vs_v3_ppl": -2.9605,
+          "delta_v41_vs_v40_ppl": -0.4308
+        },
+        {
+          "id": "es_prose_3_sismica",
+          "category": "spanish_prose",
+          "tokens": 92,
+          "ref_bf16_ppl": 21.3489,
+          "v3_full_ppl": 25.3762,
+          "v40_full_ppl": 23.6303,
+          "v41_full_ppl": 22.6797,
+          "delta_v41_vs_v3_ppl": -2.6965,
+          "delta_v41_vs_v40_ppl": -0.9506
+        },
+        {
+          "id": "es_prose_4_cafe",
+          "category": "spanish_prose",
+          "tokens": 92,
+          "ref_bf16_ppl": 23.8893,
+          "v3_full_ppl": 29.8663,
+          "v40_full_ppl": 28.6969,
+          "v41_full_ppl": 25.0081,
+          "delta_v41_vs_v3_ppl": -4.8582,
+          "delta_v41_vs_v40_ppl": -3.6888
+        },
+        {
+          "id": "code_py_1_fenwick",
+          "category": "python_code",
+          "tokens": 191,
+          "ref_bf16_ppl": 1.4498,
+          "v3_full_ppl": 1.4749,
+          "v40_full_ppl": 1.4797,
+          "v41_full_ppl": 1.455,
+          "delta_v41_vs_v3_ppl": -0.0199,
+          "delta_v41_vs_v40_ppl": -0.0247
+        },
+        {
+          "id": "code_py_2_rk4",
+          "category": "python_code",
+          "tokens": 235,
+          "ref_bf16_ppl": 1.4438,
+          "v3_full_ppl": 1.5474,
+          "v40_full_ppl": 1.5086,
+          "v41_full_ppl": 1.5099,
+          "delta_v41_vs_v3_ppl": -0.0375,
+          "delta_v41_vs_v40_ppl": 0.0014
+        },
+        {
+          "id": "code_cpp_1_spsc",
+          "category": "cpp_code",
+          "tokens": 194,
+          "ref_bf16_ppl": 1.9699,
+          "v3_full_ppl": 2.1545,
+          "v40_full_ppl": 2.0521,
+          "v41_full_ppl": 2.0278,
+          "delta_v41_vs_v3_ppl": -0.1267,
+          "delta_v41_vs_v40_ppl": -0.0243
+        },
+        {
+          "id": "code_cpp_2_spmv",
+          "category": "cpp_code",
+          "tokens": 167,
+          "ref_bf16_ppl": 1.9843,
+          "v3_full_ppl": 2.2119,
+          "v40_full_ppl": 2.0403,
+          "v41_full_ppl": 1.9699,
+          "delta_v41_vs_v3_ppl": -0.242,
+          "delta_v41_vs_v40_ppl": -0.0705
+        },
+        {
+          "id": "math_phys_1_noether",
+          "category": "math_physics",
+          "tokens": 75,
+          "ref_bf16_ppl": 7.1449,
+          "v3_full_ppl": 7.4342,
+          "v40_full_ppl": 7.2115,
+          "v41_full_ppl": 7.7405,
+          "delta_v41_vs_v3_ppl": 0.3063,
+          "delta_v41_vs_v40_ppl": 0.529
+        },
+        {
+          "id": "math_phys_2_perron",
+          "category": "math_physics",
+          "tokens": 76,
+          "ref_bf16_ppl": 8.5454,
+          "v3_full_ppl": 10.6244,
+          "v40_full_ppl": 9.1103,
+          "v41_full_ppl": 8.8432,
+          "delta_v41_vs_v3_ppl": -1.7812,
+          "delta_v41_vs_v40_ppl": -0.2671
+        },
+        {
+          "id": "qa_en_1_morpho",
+          "category": "qa_en",
+          "tokens": 76,
+          "ref_bf16_ppl": 14.7655,
+          "v3_full_ppl": 17.2346,
+          "v40_full_ppl": 17.0703,
+          "v41_full_ppl": 15.6331,
+          "delta_v41_vs_v3_ppl": -1.6015,
+          "delta_v41_vs_v40_ppl": -1.4372
+        },
+        {
+          "id": "qa_es_1_espresso",
+          "category": "qa_es",
+          "tokens": 97,
+          "ref_bf16_ppl": 32.6276,
+          "v3_full_ppl": 53.7342,
+          "v40_full_ppl": 41.8621,
+          "v41_full_ppl": 37.4692,
+          "delta_v41_vs_v3_ppl": -16.265,
+          "delta_v41_vs_v40_ppl": -4.3928
+        }
+      ],
+      "v41_full_metrics": {
+        "perplexity": 9.6968,
+        "mean_nll": 2.2718,
+        "token_weighted_perplexity": 6.1978,
+        "token_weighted_mean_nll": 1.8242,
+        "per_passage_nll": [
+          3.4753,
+          2.7726,
+          2.77018,
+          3.0755,
+          2.28834,
+          2.85513,
+          3.12147,
+          3.2192,
+          0.37501,
+          0.41207,
+          0.70694,
+          0.67797,
+          2.04647,
+          2.17965,
+          2.74939,
+          3.62352
+        ],
+        "total_pred_tokens": 1756,
+        "vs_ref_last_token": {
+          "mean_kl": 0.07383,
+          "mean_logit_mse": 0.2253,
+          "mean_logit_cosine": 0.976614,
+          "top1_match_rate": 0.6875,
+          "top1_in_ref_top5_rate": 1.0
+        },
+        "vs_ref_all_positions": {
+          "num_positions": 1756,
+          "top1_match_rate": 0.9089,
+          "top1_in_ref_top5_rate": 0.9966
+        }
+      },
+      "v41_orig_int4_metrics": {
+        "perplexity": 9.7199,
+        "mean_nll": 2.27417,
+        "token_weighted_perplexity": 6.2144,
+        "token_weighted_mean_nll": 1.82687,
+        "per_passage_nll": [
+          3.39551,
+          2.7842,
+          2.76143,
+          3.09767,
+          2.31124,
+          2.87307,
+          3.14557,
+          3.26011,
+          0.38422,
+          0.40607,
+          0.69854,
+          0.67858,
+          2.02102,
+          2.19726,
+          2.73604,
+          3.63629
+        ],
+        "total_pred_tokens": 1756,
+        "vs_ref_last_token": {
+          "mean_kl": 0.09627,
+          "mean_logit_mse": 0.25236,
+          "mean_logit_cosine": 0.974697,
+          "top1_match_rate": 0.6875,
+          "top1_in_ref_top5_rate": 0.9375
+        },
+        "vs_ref_all_positions": {
+          "num_positions": 1756,
+          "top1_match_rate": 0.9026,
+          "top1_in_ref_top5_rate": 0.9966
+        }
+      },
+      "v41_bf16_embed_diag_metrics": {
+        "perplexity": 9.6063,
+        "mean_nll": 2.26242,
+        "token_weighted_perplexity": 6.1548,
+        "token_weighted_mean_nll": 1.81722,
+        "per_passage_nll": [
+          3.43964,
+          2.73955,
+          2.79314,
+          3.05548,
+          2.25429,
+          2.84961,
+          3.14667,
+          3.23962,
+          0.37541,
+          0.4082,
+          0.69584,
+          0.68583,
+          2.01877,
+          2.17071,
+          2.71546,
+          3.61045
+        ],
+        "total_pred_tokens": 1756,
+        "vs_ref_last_token": {
+          "mean_kl": 0.06344,
+          "mean_logit_mse": 0.18341,
+          "mean_logit_cosine": 0.980728,
+          "top1_match_rate": 0.8125,
+          "top1_in_ref_top5_rate": 1.0
+        },
+        "vs_ref_all_positions": {
+          "num_positions": 1756,
+          "top1_match_rate": 0.9214,
+          "top1_in_ref_top5_rate": 0.9966
+        }
+      }
+    },
+    "guard": {
+      "mode": "streaming_guarded",
+      "gpu_name": "NVIDIA GeForce GTX 1650",
+      "compute_capability": [
+        7,
+        5
+      ],
+      "total_vram_mib": 4095.69,
+      "nvidia_smi_free_mib": 3766,
+      "nvidia_smi_used_mib": 170,
+      "power_draw_w": 3.92,
+      "temperature_c": 47,
+      "pid_24432_active": false,
+      "per_process_fraction": 0.18,
+      "vram_cap_mib": 737.22
+    },
+    "peak_vram": {
+      "torch_allocated_mib": 36.55,
+      "torch_max_allocated_mib": 391.31,
+      "torch_reserved_mib": 120.0,
+      "torch_max_reserved_mib": 440.0,
+      "nvidia_smi_free_mib": 3575,
+      "nvidia_smi_used_mib": 361,
+      "power_draw_w": 21.82,
+      "temperature_c": 62
+    }
+  },
+  "task3_live_resident_v41_speed_and_quality": {
+    "precheck_free_mib": 3766,
+    "mode": "resident_full",
+    "resolved_checkpoint": {
+      "weights_dir": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v4_cal_v2",
+      "embed_path": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v4_cal_v2\\embed_and_norm_int4_v4.pt",
+      "profile": "v4.1",
+      "requested_profile": "auto",
+      "explicit_weights_dir": false,
+      "using_calibrated_embed": true
+    },
+    "load_time_s": 2.21,
+    "vram_at_load": {
+      "torch_allocated_mib": 1708.88,
+      "torch_max_allocated_mib": 1708.88,
+      "torch_reserved_mib": 1822.0,
+      "torch_max_reserved_mib": 1822.0,
+      "nvidia_smi_free_mib": 1885,
+      "nvidia_smi_used_mib": 2051,
+      "power_draw_w": 14.36,
+      "temperature_c": 49
+    },
+    "raw_64tok_bench": {
+      "prompt": "Explain briefly why Turing sm_75 supports INT8 dp4a and FP16 but lacks native BF16 tensor cores.",
+      "prompt_tokens": 28,
+      "generated_tokens": 64,
+      "prefill_ms": 1021.46,
+      "decode_mean_ms_per_token": 37.22,
+      "decode_median_ms_per_token": 37.04,
+      "decode_tokens_per_sec_mean": 26.865,
+      "decode_tokens_per_sec_median": 26.998,
+      "generated_text": "Explain briefly why Turing sm_75 supports INT8 dp4a and FP16 but lacks native BF16 tensor cores.\n\n<think>\n\n</think>\n\nThe reason **Turing (sm_75)** supports **INT8 (dp4a)** and **FP16** but lacks native **BF16** tensor cores lies in the specific hardware architecture of the Turing architecture and the timing of its release relative to the introduction of BF1",
+      "vram_and_thermals": {
+        "torch_allocated_mib": 1770.46,
+        "torch_max_allocated_mib": 1905.41,
+        "torch_reserved_mib": 2050.0,
+        "torch_max_reserved_mib": 2050.0,
+        "nvidia_smi_free_mib": 1645,
+        "nvidia_smi_used_mib": 2291,
+        "power_draw_w": 18.01,
+        "temperature_c": 52
+      }
+    },
+    "chat_64tok_quality_check": {
+      "prompt": "Explain briefly in 2-3 sentences why Turing sm_75 supports INT8 dp4a and FP16 but lacks native BF16 tensor cores.",
+      "prompt_tokens": 62,
+      "generated_tokens": 64,
+      "prefill_ms": 953.5,
+      "decode_tok_s": 26.58,
+      "response_text": "The Turing architecture (sm_75) lacks native BF16 tensor cores because it was designed before the industry standard for BF16 was established, and its memory hierarchy was not optimized for the specific precision requirements of BF16. Consequently, BF16 operations must be emulated using FP16 or INT",
+      "vram_and_thermals": {
+        "torch_allocated_mib": 1770.46,
+        "torch_max_allocated_mib": 1964.7,
+        "torch_reserved_mib": 1916.0,
+        "torch_max_reserved_mib": 2100.0,
+        "nvidia_smi_free_mib": 1779,
+        "nvidia_smi_used_mib": 2157,
+        "power_draw_w": 20.2,
+        "temperature_c": 53
+      }
+    }
+  },
+  "task4_cli_smoke_and_phase4b_audit": {
+    "vida_cli_status_returncode": 0,
+    "vida_cli_status_stdout": "GPU:            NVIDIA GeForce GTX 1650\nVRAM:           791 MiB usada / 3145 MiB libre / 4096 MiB total\nEnergia/Temp:   20.2 W | 53 C\nModo auto:      resident_full (100% VRAM, ~25+ tok/s)\nKernels sm_75:  v2_cubin=True | v3_cubin=True | multiarch_cache=8 cubins\nCheckpoints:    v3=True | v4_cal=True | v4_cal_v2=True | embed_INT4=True | embed_INT4_v4=True\nPerfil auto:    v4.1 -> vida_v4_cal_v2 (embed_and_norm_int4_v4.pt)\nComandos:       vida | vida \"pregunta\" | vida serve [--profile v4|v3|auto] | vida status | vida bench | vida compile | vida hf",
+    "resolve_vida_checkpoint": {
+      "auto": {
+        "weights_dir": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v4_cal_v2",
+        "embed_path": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v4_cal_v2\\embed_and_norm_int4_v4.pt",
+        "profile": "v4.1",
+        "requested_profile": "auto",
+        "explicit_weights_dir": false,
+        "using_calibrated_embed": true
+      },
+      "v4": {
+        "weights_dir": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v4_cal_v2",
+        "embed_path": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v4_cal_v2\\embed_and_norm_int4_v4.pt",
+        "profile": "v4.1",
+        "requested_profile": "v4",
+        "explicit_weights_dir": false,
+        "using_calibrated_embed": true
+      },
+      "v3": {
+        "weights_dir": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v3",
+        "embed_path": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida\\embed_and_norm_int4.pt",
+        "profile": "v3",
+        "requested_profile": "v3",
+        "explicit_weights_dir": false,
+        "using_calibrated_embed": false
+      },
+      "explicit_v3_dir": {
+        "weights_dir": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v3",
+        "embed_path": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida\\embed_and_norm_int4.pt",
+        "profile": "v3",
+        "requested_profile": "auto",
+        "explicit_weights_dir": true,
+        "using_calibrated_embed": false
+      }
+    },
+    "cli_auto_oneshot_smoke": {
+      "returncode": 0,
+      "passed": true,
+      "stdout": "[vigilancia_gpu] NVIDIA GeForce GTX 1650 sm_75 | free=3145 MiB / 4096 MiB | power=4.0W temp=50C | PID24432=False | mode=resident_full (cap=2889.0 MiB)\n[VIDA-Turing v4.1 LISTO] weights=vida_v4_cal_v2 | embed=embed_and_norm_int4_v4.pt | modo=resident_full | carga=1.48s | VRAM PyTorch=1708.88 MiB | GPU libre=1264 MiB | 14.8W 51C\n\n[Qwen3.5-4B \u00b7 VIDA-Turing v4.1]\n3-bit weight quantization speeds up single-batch LLM decoding by reducing memory bandwidth usage and enabling faster matrix multiplication through specialized hardware instructions like INT8/INT4 arithmetic.\n\n[resident_full | 35 tokens | prefill 1348.6 ms | 25.73 tok/s | VRAM 1908.74 MiB | 35.0W 54C]",
+      "stderr_tail": ""
+    },
+    "phase4b_hf_adapter_verify_audit": {
+      "all_passed": true,
+      "timestamp_utc": "2026-12-18T06:38:48Z",
+      "rotated_gptq_gpu": {
+        "k512": {
+          "zero_shot_rel_l2": 0.152141,
+          "rotated_gptq_rel_l2": 0.039106,
+          "b1_kernel_parity_rel_l2": 0.000317,
+          "zero_extra_bytes": true
+        },
+        "k384_odd": {
+          "zero_shot_rel_l2": 0.148821,
+          "rotated_gptq_rel_l2": 0.027068,
+          "b1_kernel_parity_rel_l2": 0.00035,
+          "zero_extra_bytes": true
+        }
+      },
+      "moe_3d_gpu": {
+        "bpw": 3.203125,
+        "routed_kernel_parity_rel_l2": 0.00036,
+        "passed": true
+      },
+      "tied_int4_embedding_gpu": {
+        "gemma2_shared_cuda_ptr": true,
+        "tied_embeddings_int4_shared": true,
+        "passed": true
+      },
+      "multimodal_qwen35_gpu": {
+        "auto_model_class": "AutoModelForImageTextToText",
+        "text_only_class": "AutoModelForCausalLM",
+        "quantized_layers_full": 21,
+        "quantized_layers_text_only": 15,
+        "full_vs_text_only_rel_l2": 0.0,
+        "passed": true
+      },
+      "cli_real_workspace_profiles": {
+        "auto": {
+          "profile": "v4.1",
+          "weights_dir": "vida_v4_cal_v2",
+          "embed_file": "embed_and_norm_int4_v4.pt",
+          "using_calibrated_embed": true
+        },
+        "v4": {
+          "profile": "v4.1",
+          "weights_dir": "vida_v4_cal_v2",
+          "embed_file": "embed_and_norm_int4_v4.pt",
+          "using_calibrated_embed": true
+        },
+        "v3": {
+          "profile": "v3",
+          "weights_dir": "vida_v3",
+          "embed_file": "embed_and_norm_int4.pt",
+          "using_calibrated_embed": false
+        }
+      },
+      "ptx_jit_live_fallback_passed": true,
+      "hf_architectures_all_passed": true,
+      "streaming_safetensors_rel_l2": 0.0,
+      "max_linear_parity_rel_l2": 0.000456,
+      "peak_vram_mib": 520.28,
+      "zero_regressions_confirmed": true
+    },
+    "honest_caveats": [
+      "vida_cli.py positional one-shot syntax (`vida --profile auto \"question\"`) works, but mixing extra chat flags like `--greedy` or `--max-new-tokens` requires explicit `--prompt \"question\"` (otherwise chat_vida_v3.py argparse rejects the trailing positional string).",
+      "vida_cli.py `bench` and `eval` subcommands still delegate directly to legacy `vida_turing_v3.py` without forwarding `--profile` or `embed_and_norm_int4_v4.pt` (chat, one-shot prompt, serve, and status all properly default to v4.1).",
+      "On 16 held-out passages, v4.1 beats v3 on 15/16 and beats v4.0 on 13/16 (small regressions vs v4.0 on `en_tech_1_fpga` 29.18->32.31, `math_phys_1_noether` 7.21->7.74, `code_py_2_rk4` 1.5086->1.5099; overall held-out PPL drops 10.0888->9.6968 and all-position Top-1 rises 88.44%->90.89%).",
+      "On GTX 1650 (sm_75), transformers falls back to PyTorch reference implementations for `causal_conv1d` and `chunk_gated_delta_rule` during multi-token prefill (decode B=1 uses native sm_75 cubin kernels at ~26.8-26.9 tok/s).",
+      "vida_server.py Web UI header/title strings still display 'VIDA-Turing v3' statically in HTML while runtime engine, `/health`, and console banner load v4.1 (cosmetic only)."
+    ],
+    "gpu_after_all_checks": {
+      "memory_used_mib": 791,
+      "memory_free_mib": 3145,
+      "power_draw_w": 20.22,
+      "temperature_c": 53
+    }
+  }
+}

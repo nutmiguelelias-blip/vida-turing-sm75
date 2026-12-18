@@ -313,4 +313,96 @@ Se sometió a prueba ciega (5 matrices reales `1024×2048` de `Qwen/Qwen3.5-4B` 
   - En benchmark directo de capas reales (`bench-speed-v3`): Layer 0 (`GatedDeltaNet` + MLP) midió **`0.9955 ms`** en ventana de baja contención (**11.6×** frente a v1 `11.544 ms`; `2.730 ms` durante ráfagas externas de `45 W`), con suma `24×L0 + 8×L3 + lm_head` de **`48.39 ms` (`20.67 tok/s`)** en baja contención (`96.37 ms` / `10.38 tok/s` bajo ráfaga `45 W`).
   - **Medición 100 % residente en VRAM (`resident_full`, 32 capas completas + `lm_head` INT4 en vivo vía `vida serve` `/v1/chat/completions`, [`artifacts/qwen35_v3_resident_live_api.json`](artifacts/qwen35_v3_resident_live_api.json)):** **`24.74 tokens/s` (`40.42 ms/token`)** — **5.21× más rápido que v1 residente (`4.75 tok/s`)**, ocupando **`1768.8 MiB`** PyTorch (`1905.5 MiB` pico, `2049 / 4096 MiB` totales `nvidia-smi`, `1887 MiB` aún libres) a **`40.57 W` / `63 °C`**.
 
+---
 
+## 10. VIDA-Turing v0.4 / v0.4.1: Calibración a `0` Bytes Extra (`Rotated-GPTQ + Schur-Hessian CD + INT4 head`), Motor Genérico HF y Compilador Multi-Arquitectura (`sm_75/86/89/90`)
+
+*(Fuentes auditadas independientemente: [`vida_v4_calibrate.py`](vida_v4_calibrate.py), [`vida_v41_calibrate.py`](vida_v41_calibrate.py), [`vida_v41_corpus.py`](vida_v41_corpus.py), [`vida_compiler.py`](vida_compiler.py), [`vida_hf_adapter.py`](vida_hf_adapter.py), [`tests/test_vida_hf_adapter.py`](tests/test_vida_hf_adapter.py), [`audit_vida_v04.py`](audit_vida_v04.py), [`artifacts/qwen35_v4_cal_ablation.json`](artifacts/qwen35_v4_cal_ablation.json), [`artifacts/qwen35_v41_ablation.json`](artifacts/qwen35_v41_ablation.json), [`artifacts/vida_v04_audit.json`](artifacts/vida_v04_audit.json), [`artifacts/vida_v041_final_audit.json`](artifacts/vida_v041_final_audit.json), [`artifacts/vida_v4_multiarch_compile.json`](artifacts/vida_v4_multiarch_compile.json), [`artifacts/vida_v4_hf_adapter_verify.json`](artifacts/vida_v4_hf_adapter_verify.json))*
+
+### 10.1 Paso 1 — Calibración por activaciones sobre `E2b + FWHT_256` sin agregar un solo byte en VRAM (`+0 B`)
+- **Descubrimiento de ablación (`L0` + `L3`, corpus offline con `0` solapamientos de 4-gramas contra los prompts oficiales y los 16 pasajes *held-out*):**
+  - La ponderación diagonal sola (`B_hrot_wls`) apenas movió L0 (`0.19182 → 0.19214`) porque `FWHT_256` ya ecualiza las varianzas diagonales dentro de cada bloque de 256.
+  - En contraste, **Rotated-GPTQ** en el dominio `H_256` con regularización tipo Ledoit-Wolf (`v4.0`, `4,096` tokens, `damp=0.50`) redujo el error `val_rel_l2` de L0 en **`−56.9 %` (`5.39×` menos MSE)** y de L3 en **`−24.8 %` (`1.77×` menos MSE)**.
+  - Al diagnosticar la atribución de error restante en `v4.0` (`71–87 %` en las 32 capas E2b y `7–26 %` en `lm_head` INT4 sin calibrar), **`v4.1`** expandió el corpus libre de fugas a **`16,384` tokens únicos** (`128×128`, `N > K=9216`), aplicó **amortiguamiento adaptativo** (`d_small=0.15`, `d_large=0.30`), **descenso coordinado exacto con Hessiano de Schur (`H_schur = B B^T`) + pulido WLS de `s1`**, propagación híbrida **`mix_0.5`**, y calibración `blk64_gptq` a `0` bytes extra sobre `embed_and_norm_int4_v4.pt` (`337,720,320 B` exactos).
+- **Auditoría forense e integridad (`artifacts/vida_v041_final_audit.json`):**
+  - Conteo independiente de los 64 archivos `.pt` (`vida_v4_cal_v2` vs `vida_v3`) + `embed_and_norm_int4_v4.pt`: **`1,774,961,776 B` (`1.6531 GiB`, `delta = 0 B`)**, **`0` NaNs, `0` Infs**, `224/224` tensores raw bit-a-bit idénticos, **`0` solapamientos de 4-gramas** con evaluación oficial y *held-out*.
+  - Paridad con el mismo `vida_turing_v3_sm75.cubin` intacto: L0 `prefill=0.000423` / `max_decode=0.000602`; L3 `prefill=0.000806` / `max_decode=0.000818` (`< 5e-3`).
+
+| Variante (`Qwen/Qwen3.5-4B`, 32 capas) | Bytes totales (`delta`) | **PPL Oficial ↓** *(BF16 `39.3609`)* | Brecha cerrada | **KL Oficial ↓** | **PPL Held-Out 16p ↓** *(BF16 `9.0068`)* | Brecha Held-Out | **Tok-PPL Held-Out ↓** *(BF16 `5.8366`)* | **Top-1 All-Pos (`N=1,756`) ↑** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `VIDA v3` (zero-shot) | `1,774,961,776 B` (`base`) | `49.2071` | `0.0 %` | `0.33510` | `11.4043` | `0.0 %` | `7.0857` | `84.85 %` |
+| `VIDA v4.0` (`vida_v4_cal`, 4k tok) | `1,774,961,776 B` (`+0 B`) | `44.6767` | `46.0 %` | `0.16653` | `10.0888` | `54.9 %` | `6.4169` | `88.44 %` |
+| **`VIDA v4.1` (`vida_v4_cal_v2` + `embed_int4_v4`)** | **`1,774,961,776 B` (`+0 B`)** | **`41.2134`** | **`81.19 %`** | **`0.07681`** (`4.36×`) | **`9.6968`** | **`71.22 %`** | **`6.1978`** (`71.08 %`) | **`90.89 %`** (`Top-1∈5: 99.66 %`) |
+
+- **Velocidad residente en vivo (`resident_full`, 64 tokens greedy, GTX 1650):** **`26.865 tok/s` media (`37.22 ms/tok`) / `26.998 tok/s` mediana (`37.04 ms/tok`)** (`26.58 tok/s` en plantilla de chat), `1,708.88 MiB` pesos residentes (`2,051 MiB` `nvidia-smi`), `18.0–20.2 W`, `52–53 °C` — **`0 %` de sobrecarga en inferencia**.
+- **Nota honesta:** en el *held-out* de 16 pasajes, `v4.1` supera a `v3` en **`15/16`** pasajes y a `v4.0` en **`13/16`** pasajes; `3/16` tuvieron pequeñas regresiones respecto a `v4.0` (`en_tech_1_fpga`, `math_phys_1_noether`, `code_py_2_rk4`) y `math_phys_1_noether` (`7.74` vs `7.43`) fue el único pasaje ligeramente por encima de `v3`.
+
+### 10.2 Paso 2 — Compilador Multi-Arquitectura (`vida_compiler.py`) y Adaptador Genérico HuggingFace (`vida_hf_adapter.py`)
+- **Compilación cross-OS y multi-GPU (`artifacts/vida_v4_multiarch_compile.json`):** carga condicional de driver (`nvcuda.dll` Windows / `libcuda.so.1` Linux), autodetección `sm_{major}{minor}`, caché en `kernels/cache/` y **`36/36` builds kernel×arquitectura con `0` spills** en `ptxas -O3 -v` para **Turing (`sm_75`), Ampere (`sm_86`), Ada (`sm_89`) y Hopper (`sm_90`)** (`vida_e2b_gemv_v3_sm75`: 60→56 regs; `vida_int4_gemv_v2_sm75`: 46→32 regs), más **fallback PTX JIT verificado en vivo en GTX 1650** (`b1_rel_l2 = 0.000363`).
+- **Adaptador universal `AutoModelForCausalLM` (`artifacts/vida_v4_hf_adapter_verify.json`):**
+  - `VidaLinearGeneric` soporta cualquier `K` (padding transparente `ceil(K/256)*256`), `bias`, `Rotated-GPTQ` (`−74.3 %` a `−81.8 %` MSE en GPU), `VidaInt4Embedding` + `FastInt4LmHead` compartiendo puntero CUDA exacto en embeddings atados (`Gemma2`), streaming multimodal `ForConditionalGeneration` (`Qwen3.5` `model.language_model.*` + `text_only=True`, `rel_l2 = 0.0`) y tensores MoE 3D (`VidaMoEExpertsGeneric`, `rel_l2 = 0.000360`).
+  - Verificado en vivo en GTX 1650 (`forward()`, `generate()` con KV-cache y `save/load` `reload_rel_l2 = 0.0`) en **`LlamaForCausalLM`** (canónico e impar `384/640`), **`Qwen2ForCausalLM`**, **`Gemma2ForCausalLM`**, **`MistralForCausalLM`**, y pesos reales BF16 de **`Qwen/Qwen3.5-4B`** y **`Qwen/Qwen4-35B-A3B`** (`3.2031 bpw`, `par_B1 = 0.000281–0.000305`, `cos = 0.9855–0.9885`).
+  - CLI nativo (`vida_cli.py`, `chat_vida_v3.py`, `vida_server.py`) actualizado con `--profile {auto,v4,v3}` (`auto` selecciona automáticamente **`v4.1`** con `vida_v4_cal_v2` + `embed_and_norm_int4_v4.pt`, preservando compatibilidad total con `v3`).
+
+
+
+---
+
+## 11. VIDA-Turing v0.4.2: `ANTIVIDA-B256` con Hessiano Real (`N >> K`), Dualidad Hadamard y Demostración Formal en Lean 4.36.0
+
+*(Fuentes verificadas con cadena de custodia SHA-256: [`vida_turing_v4.py`](vida_turing_v4.py), [`lean/antivida_hadamard_duality.lean`](lean/antivida_hadamard_duality.lean), [`lean/README-LEAN.md`](lean/README-LEAN.md), [`artifacts/PREDICCION-VIDA-V4-ANTIVIDA-REAL.md`](artifacts/PREDICCION-VIDA-V4-ANTIVIDA-REAL.md) [`SHA-256: 3224e3295fc7cbc2bf6cfeadbf5bdabcb9a035b3ae72e77cdcf8c8a481ce043b`], [`artifacts/VEREDICTO-VIDA-V4-ANTIVIDA-REAL.md`](artifacts/VEREDICTO-VIDA-V4-ANTIVIDA-REAL.md), [`artifacts/qwen35_v4_phase1_real_act.json`](artifacts/qwen35_v4_phase1_real_act.json), [`artifacts/qwen35_v4_vs_v3_eval.json`](artifacts/qwen35_v4_vs_v3_eval.json), [`compressed_qwen35_4b/vida_v4/manifest.json`](compressed_qwen35_4b/vida_v4/manifest.json))*
+
+### 11.1 Fase 1 — Contraste controlado en 7 capas reales de `Qwen/Qwen3.5-4B` sobre activaciones `BF16` *held-out* (`3.203125 bpw` exactos)
+Sobre activaciones reales `BF16` completamente disjuntas (`cal_train = 3,072` tokens, `cal_val = 1,024` tokens, `cal_full = 4,096` tokens y evaluación sobre `layer_test = 1,024` tokens nuevos no vistos, error numérico de factorización Cholesky-Schur `4.77e-8`), se contrastaron a presupuesto exacto de **`3.203125 bpw`** (`0` bytes extra frente a `v3`) cuatro métodos en 7 capas reales (`L0`, `L3`, `L31`):
+1. **`v3_zeroshot`**: `E2b + FWHT_256` sin activaciones.
+2. **`aw_e2b`**: ponderación diagonal por `diag(H_rot)` sin retroalimentación regresiva → apenas **`+2.00 %`** (`+1.996 %`) de reducción geométrica de `MSE_Y` porque `FWHT_256` aplana la diagonal del Hessiano.
+3. **`antivida_b256`**: inyección regresiva de anti-error por bloques Hadamard `256×256` (`Cholesky-H_rot^-1` con sobremuestreo **`16:1`**, `N = 4,096 >> 256`) → **`+54.91 %`** (`+54.911 %`) de reducción geométrica de `MSE_Y` frente a `v3`, **ganando en `7/7` capas** (hasta **`+93.95 %`** en `L0_linear_out_proj`) y confirmando la **Paradoja Dual de ANTIVIDA** (`MSE_W` sube `+15 %` a `+67 %` mientras `MSE_Y` baja `-13.85 %` a `-93.95 %`) en **`7/7` capas**.
+4. **`antivida_full`**: inversión completa `K×K` (`+51.631 %` media geométrica, ganando a `AW-E2b` y cumpliendo la paradoja en `6/7` capas), que muestra por qué el bloque `256×256` es superior cuando `K = 9,216 > N = 4,096` (`L0_mlp_down_proj`: `-9.48 %` en `Full` subdeterminado frente a **`+13.85 %`** en `ANTIVIDA-B256` sobremuestreado `16:1`).
+
+| Capa real (`3.203125 bpw` exactos) | Forma | `MSE_Y` `v3` | `MSE_Y` `AW-E2b` (`Δ%`) | **`MSE_Y` `ANTIVIDA-B256` (`Δ%`)** | `MSE_W_rot` `v3` → **`B256`** | Paradoja Dual (`B256`) |
+|---|---|---:|---:|---:|---:|:---:|
+| `L0_linear_in_proj_qkv` | `8192×2560` | `1.4633e-2` | `1.4499e-2` (`+0.92 %`) | **`9.9115e-3` (`+32.26 %`)** | `3.956e-6` → **`4.878e-6`** (`+23.3 %`) | **Sí** |
+| `L0_linear_out_proj` | `2560×4096` | `5.6953e-5` | `5.6462e-5` (`+0.86 %`) | **`3.4443e-6` (`+93.95 %`)** | `3.344e-6` → **`4.732e-6`** (`+41.5 %`) | **Sí** |
+| `L0_mlp_gate_proj` | `9216×2560` | `5.8541e-4` | `5.8232e-4` (`+0.53 %`) | **`4.8225e-4` (`+17.62 %`)** | `1.854e-6` → **`2.148e-6`** (`+15.9 %`) | **Sí** |
+| `L0_mlp_down_proj` | `2560×9216` | `5.3238e-6` | `5.3265e-6` (`-0.05 %`) | **`4.5867e-6` (`+13.85 %`)** | `1.642e-6` → **`2.012e-6`** (`+22.6 %`) | **Sí** |
+| `L3_full_attn_q_proj` | `8192×2560` | `2.5454e-2` | `2.3973e-2` (`+5.82 %`) | **`1.2310e-2` (`+51.64 %`)** | `5.092e-6` → **`6.005e-6`** (`+17.9 %`) | **Sí** |
+| `L3_full_attn_o_proj` | `2560×4096` | `3.3667e-5` | `3.2305e-5` (`+4.04 %`) | **`1.2947e-5` (`+61.55 %`)** | `3.314e-6` → **`5.533e-6`** (`+67.0 %`) | **Sí** |
+| `L31_mlp_up_proj` | `9216×2560` | `1.0035e-2` | `9.8640e-3` (`+1.71 %`) | **`7.0316e-3` (`+29.93 %`)** | `2.602e-6` → **`3.204e-6`** (`+23.1 %`) | **Sí** |
+| **Media geométrica (`7` capas)** | — | *Base* | **`+2.00 %`** (`+1.996 %`) | **`+54.91 %`** (`+54.911 %`) | **`MSE_W` sube en `7/7`** | **`7 / 7`** |
+
+### 11.2 Demostración formal verificada por máquina en Lean 4.36.0 (`lean/antivida_hadamard_duality.lean`)
+Para fundamentar rigurosamente por qué la rotación Walsh-Hadamard vuelve ciega a la calibración diagonal y exige compensación regresiva fuera de la diagonal, se formalizaron en **Lean 4.36.0 puro** (sin `Mathlib`, aritmética entera exacta `Int`, `0` `sorry`/`axiom`/`native_decide`, verificada con `lean.exe` y `auditar_lean.py`) cuatro teoremas algebraicos y testigos concretos en [`lean/antivida_hadamard_duality.lean`](lean/antivida_hadamard_duality.lean):
+1. **`hadamard_diagonal_flattening`** *(y `hadamard_diagonal_outlier_blindness`)*: para cualquier vector de varianzas `sigma2` y matriz de signos `(H k j)^2 = 1`, toda entrada diagonal rotada `(H^T diag(sigma2) H)_{j,j}` es idénticamente igual a la traza `\sum_k sigma2 k`, independiente de `j`.
+2. **`hadamard_spike_to_offdiag`** *(y `hadamard_spike_offdiag_nonzero`)*: un canal *outlier* con exceso `delta` sobre fondo uniforme `s` transfiere el **100 %** de su anisotropía a las correlaciones fuera de la diagonal `delta * (H k0 i) * (H k0 j)` (`i != j`), con magnitud cuadrática exacta `delta^2 > 0`.
+3. **`antivida_schur_optimal_cancellation`**: completación exacta de cuadrados `c * (a * d0^2 - 2 * b * d0 * u + c * u^2) = (a * c - b^2) * d0^2 + (c * u - b * d0)^2`, probando que el anti-error regresivo de Cholesky-Schur (`c * u = b * d0`) es el único minimizador global y reduce estrictamente el error funcional en `b^2 * d0^2 > 0`.
+4. **`antivida_dual_paradox`** *(y `antivida_dual_paradox_unscaled`)*: bajo ese mismo anti-error óptimo (`b != 0, d0 != 0, c > 0`), el error cuadrático de pesos escalado sube estrictamente de `c^2 * d0^2` a `(c^2 + b^2) * d0^2` mientras el error funcional de salida disminuye estrictamente (`Q(u) < Q(0)`), acompañado de matrices concretas verificadas `H_4` y `H_8` (`hadamard4_is_scaled_hadamard`, `hadamard8_is_scaled_hadamard`, `antivida_concrete_dual_paradox_witness`).
+
+### 11.3 Evaluación end-to-end de las 32 capas completas a `0` bytes extra y veredicto sellado (`4 / 4 CUMPLE`)
+Comprimidas secuencialmente las 32 capas de `Qwen/Qwen3.5-4B` con propagación de activaciones reales (`N = 4,096` tokens, `ANTIVIDA-B256`, `damp_small = 0.04`, `damp_wide = 0.08`) en `compressed_qwen35_4b/vida_v4/`:
+- **Presupuesto exacto idéntico a `v3`:** **`1,774,961,776` bytes** (`1.6531 GiB`, `3.3763 bpw` total texto / `3.2207 bpw` en las 32 capas = **`0` bytes extra**).
+- **Mismo binario CUDA `sm_75` sin recompilar (`kernels/vida_turing_v3_sm75.cubin`, `0` spills):** paridad numérica `sm_75` aprobada (`L0`: `prefill_rel_l2 = 0.000455`, `max_decode_rel_l2 = 0.000579`; `L3`: `prefill_rel_l2 = 0.000790`, `max_decode_rel_l2 = 0.000846 < 5e-3`).
+- **Velocidad 100 % residente en VRAM en la GTX 1650 (`4 GB`, `50 W` TGP):** **`26.37 tok/s` media (`26.371 tok/s`) / `26.50 tok/s` mediana (`26.497 tok/s`, `37.92 ms/tok` media, `37.74 ms/tok` mediana, `prefill = 555.56 ms`)**, a **`40.46 W`**, **`61 °C`**, con **`1,517 MiB` de VRAM libre** (`2,419 MiB` usados en `nvidia-smi`, `1,768.09 MiB` PyTorch allocated).
+- **Cumplimiento íntegro (`4 / 4 CUMPLE`) de la predicción sellada `3224e329...` (`artifacts/VEREDICTO-VIDA-V4-ANTIVIDA-REAL.md`):**
+  - **`TEST-A` (`4` prompts / `93` tokens):** Perplejidad `174.6203` (`RTN`) → `85.6289` (`v1`) → `84.4107` (`v2`) → `49.2071` (`v3`) → **`44.5155` (`ANTIVIDA-B256`)** vs `39.3609` (`BF16`), cerrando el **`96.2 %`** de la brecha total desde `RTN`. La divergencia `KL` cayó **`-43.3 %`** (`0.33510 → 0.18994`, **`9.26×` mejor que `RTN`** `1.75947`), el `Logit MSE` cayó **`-48.0 %`** (`0.68955 → 0.35860`) y la similitud coseno subió de `0.932850` → **`0.966053`**.
+  - **`TEST-B` (`12` prompts nuevos multi-dominio / `333` tokens):** Perplejidad `20.6381` (`v3`) → **`17.1013` (`ANTIVIDA-B256`)** vs `15.8452` (`BF16`) — **cerrando el `73.8 %` de la brecha restante hacia `BF16` de 16 bits**. La divergencia `KL` cayó **`-19.0 %`** (`0.25947 → 0.21010`), el `Logit MSE` cayó **`-38.7 %`** (`0.69342 → 0.42487`), el coseno subió de `0.939202` → **`0.963402`**, y `Top-1 en Top-5` subió de `91.67 %` (`11/12`) a **`100.0 %` (`12/12`)**.
+- **Transparencia científica y límites reales:** a `3.2207 bpw` en capas (`3.3763 bpw` total), sigue existiendo pérdida real irreducible (`KL = 0.18994` en `TEST-A` y `0.21010` en `TEST-B`; jamás se afirma pérdida cero ni `MSE = 0`). En métricas discretas de un solo token final sobre muestras pequeñas, `Top-1` exacto marcó `3/4` (`75.0 %`) en `TEST-A` (`Top-1∈Top-5 = 3/4`) y `9/12` (`75.0 %`) en `TEST-B` (`Top-1∈Top-5 = 12/12 = 100 %`), mientras todas las métricas continuas sobre los `248,320` logits (`NLL`, `PPL`, `KL`, `Logit MSE` y `Coseno`) mejoraron de forma amplia y consistente.
+
+### 11.4 Comandos de reproducción (`VIDA-Turing v0.4.2` · `ANTIVIDA-B256` + Lean 4.36.0 + CLI)
+```powershell
+$base = "D:\antigravity-trabajo\nvidia-1650-vida-steroids-20261217"
+Set-Location $base
+$env:HF_HOME = "$base\.cache\hf"; $env:TMP = "$base\.tmp"; $env:TEMP = "$base\.tmp"
+
+# 1. Verificar formalizacion matematica en Lean 4.36.0 (0 axiomas propios, 0 sorry)
+& "D:\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe" "$base\lean\antivida_hadamard_duality.lean"
+
+# 2. Fase 1 (7 capas reales sobre activaciones BF16 held-out), compresion 32 capas ANTIVIDA-B256 y evaluacion v3 vs v0.4
+& "$base\.venv\Scripts\python.exe" -u "$base\vida_turing_v4.py" phase1-layers
+& "$base\.venv\Scripts\python.exe" -u "$base\vida_turing_v4.py" compress-v4
+& "$base\.venv\Scripts\python.exe" -u "$base\vida_turing_v4.py" eval-compare --max-new-tokens 36
+
+# 3. CLI nativo y servidor local compatible con OpenAI (http://127.0.0.1:11435)
+& "$base\.venv\Scripts\python.exe" "$base\vida_cli.py" status
+& "$base\.venv\Scripts\python.exe" "$base\vida_cli.py" "Explain CUDA warps in 3 lines"
+& "$base\.venv\Scripts\python.exe" "$base\vida_cli.py" serve --host 127.0.0.1 --port 11435
+```

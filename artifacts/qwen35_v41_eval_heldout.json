@@ -1,0 +1,153 @@
+{
+  "v41_dir": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v4_cal_v2",
+  "heldout_cache_path": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\artifacts\\qwen35_heldout_ref_cache.pt",
+  "passages_count": 16,
+  "reference_bf16_ppl": 9.0068,
+  "reference_bf16_tok_ppl": 5.8366,
+  "baselines_for_reference": {
+    "v3_zeroshot_ppl": 11.4043,
+    "v3_zeroshot_tok_ppl": 7.0857,
+    "v40_cal_ppl": 10.0888,
+    "v40_cal_tok_ppl": 6.4169
+  },
+  "v41_layers_plus_orig_int4_embed": {
+    "perplexity": 9.7199,
+    "mean_nll": 2.27418,
+    "token_weighted_perplexity": 6.2144,
+    "token_weighted_mean_nll": 1.82687,
+    "reference_bf16_perplexity": 9.0068,
+    "eval_forward_ms": 35136.27,
+    "vs_ref_last_token": {
+      "mean_kl": 0.09627,
+      "mean_logit_mse": 0.25236,
+      "mean_logit_cosine": 0.974697,
+      "top1_match_rate": 0.6875,
+      "top1_in_ref_top5_rate": 0.9375
+    },
+    "per_passage_nll": [
+      3.39551,
+      2.7842,
+      2.76143,
+      3.09767,
+      2.31124,
+      2.87307,
+      3.14557,
+      3.26011,
+      0.38422,
+      0.40607,
+      0.69854,
+      0.67858,
+      2.02102,
+      2.19726,
+      2.73604,
+      3.63629
+    ],
+    "vs_ref_all_positions": {
+      "n_predictions": 1756,
+      "top1_match_rate": 0.9026,
+      "top1_in_ref_top5_rate": 0.9966
+    }
+  },
+  "v41_layers_plus_v4_int4_embed": {
+    "perplexity": 9.6968,
+    "mean_nll": 2.2718,
+    "token_weighted_perplexity": 6.1978,
+    "token_weighted_mean_nll": 1.8242,
+    "reference_bf16_perplexity": 9.0068,
+    "eval_forward_ms": 32318.24,
+    "vs_ref_last_token": {
+      "mean_kl": 0.07383,
+      "mean_logit_mse": 0.2253,
+      "mean_logit_cosine": 0.976614,
+      "top1_match_rate": 0.6875,
+      "top1_in_ref_top5_rate": 1.0
+    },
+    "per_passage_nll": [
+      3.4753,
+      2.7726,
+      2.77018,
+      3.0755,
+      2.28834,
+      2.85513,
+      3.12147,
+      3.2192,
+      0.37501,
+      0.41207,
+      0.70694,
+      0.67797,
+      2.04647,
+      2.17965,
+      2.74939,
+      3.62352
+    ],
+    "vs_ref_all_positions": {
+      "n_predictions": 1756,
+      "top1_match_rate": 0.9089,
+      "top1_in_ref_top5_rate": 0.9966
+    }
+  },
+  "v41_layers_plus_bf16_embed_diagnostic": {
+    "perplexity": 9.6063,
+    "mean_nll": 2.26242,
+    "token_weighted_perplexity": 6.1547,
+    "token_weighted_mean_nll": 1.81722,
+    "reference_bf16_perplexity": 9.0068,
+    "eval_forward_ms": 34565.21,
+    "vs_ref_last_token": {
+      "mean_kl": 0.06344,
+      "mean_logit_mse": 0.18341,
+      "mean_logit_cosine": 0.980728,
+      "top1_match_rate": 0.8125,
+      "top1_in_ref_top5_rate": 1.0
+    },
+    "per_passage_nll": [
+      3.43964,
+      2.73955,
+      2.79314,
+      3.05548,
+      2.25429,
+      2.84961,
+      3.14667,
+      3.23962,
+      0.37541,
+      0.4082,
+      0.69584,
+      0.68583,
+      2.01877,
+      2.17071,
+      2.71546,
+      3.61045
+    ],
+    "vs_ref_all_positions": {
+      "n_predictions": 1756,
+      "top1_match_rate": 0.9214,
+      "top1_in_ref_top5_rate": 0.9966
+    }
+  },
+  "peak_vram": {
+    "torch_allocated_mib": 8.38,
+    "torch_max_allocated_mib": 373.38,
+    "torch_reserved_mib": 28.0,
+    "torch_max_reserved_mib": 410.0,
+    "nvidia_smi_free_mib": 3667,
+    "nvidia_smi_used_mib": 269,
+    "power_draw_w": 21.95,
+    "temperature_c": 62
+  },
+  "guard": {
+    "mode": "streaming_guarded",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_mib": 4095.69,
+    "nvidia_smi_free_mib": 3655,
+    "nvidia_smi_used_mib": 281,
+    "power_draw_w": 20.13,
+    "temperature_c": 50,
+    "pid_24432_active": false,
+    "per_process_fraction": 0.18,
+    "vram_cap_mib": 737.22
+  }
+}

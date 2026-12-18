@@ -1,0 +1,134 @@
+{
+  "exact_total_text_bytes_both": 1774961776,
+  "exact_total_text_bpw_both": 3.3763,
+  "exact_layers_only_bpw_both": 3.2207,
+  "extra_bytes_v4_vs_v3": 0,
+  "parity_v4_sm75": {
+    "layer_00_linear_attention": {
+      "prefill_rel_l2": 0.000455,
+      "decode_5steps_rel_l2": [
+        0.000355,
+        0.000421,
+        0.000397,
+        0.000579,
+        0.000333
+      ],
+      "max_decode_rel_l2": 0.000579,
+      "parity_ok": true
+    },
+    "layer_03_full_attention": {
+      "prefill_rel_l2": 0.00079,
+      "decode_5steps_rel_l2": [
+        0.000846,
+        0.000759,
+        0.000712,
+        0.000586,
+        0.000739
+      ],
+      "max_decode_rel_l2": 0.000846,
+      "parity_ok": true
+    }
+  },
+  "v3_zeroshot": {
+    "ckpt_dir": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v3",
+    "load_time_s": 32.58,
+    "test_a_93tok": {
+      "prompts_count": 4,
+      "total_tokens": 93,
+      "perplexity": 49.2071,
+      "mean_nll": 3.89604,
+      "reference_bf16_perplexity": 39.3609,
+      "mean_kl": 0.3351,
+      "mean_logit_mse": 0.68955,
+      "mean_logit_cosine": 0.93285,
+      "top1_match_rate": 0.75,
+      "top1_in_ref_top5_rate": 1.0
+    },
+    "test_b_12prompts": {
+      "prompts_count": 12,
+      "total_tokens": 333,
+      "perplexity": 20.6381,
+      "mean_nll": 3.02714,
+      "reference_bf16_perplexity": 15.8452,
+      "mean_kl": 0.25947,
+      "mean_logit_mse": 0.69342,
+      "mean_logit_cosine": 0.939202,
+      "top1_match_rate": 0.8333,
+      "top1_in_ref_top5_rate": 0.9167
+    },
+    "decode": {
+      "mode": "resident_full",
+      "prefill_ms": 940.16,
+      "decode_mean_ms_per_token": 40.19,
+      "decode_median_ms_per_token": 38.08,
+      "decode_tokens_per_sec_mean": 24.882,
+      "decode_tokens_per_sec_median": 26.262,
+      "generated_text": "Explain briefly why Turing sm_75 supports INT8 dp4a and FP16 but lacks native BF16 tensor cores.\n\nThe primary reason **Turing SM_75** supports **INT8 dp4a** and **FP16** but lacks native **BF16** tensor cores"
+    },
+    "peak_vram": {
+      "torch_allocated_mib": 1768.09,
+      "torch_max_allocated_mib": 2048.98,
+      "torch_reserved_mib": 2232.0,
+      "torch_max_reserved_mib": 2232.0,
+      "nvidia_smi_free_mib": 1452,
+      "nvidia_smi_used_mib": 2484,
+      "power_draw_w": 21.22,
+      "temperature_c": 57
+    }
+  },
+  "v4_antivida_real": {
+    "ckpt_dir": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\compressed_qwen35_4b\\vida_v4",
+    "load_time_s": 61.98,
+    "test_a_93tok": {
+      "prompts_count": 4,
+      "total_tokens": 93,
+      "perplexity": 44.5155,
+      "mean_nll": 3.79584,
+      "reference_bf16_perplexity": 39.3609,
+      "mean_kl": 0.18994,
+      "mean_logit_mse": 0.3586,
+      "mean_logit_cosine": 0.966053,
+      "top1_match_rate": 0.75,
+      "top1_in_ref_top5_rate": 0.75
+    },
+    "test_b_12prompts": {
+      "prompts_count": 12,
+      "total_tokens": 333,
+      "perplexity": 17.1013,
+      "mean_nll": 2.83915,
+      "reference_bf16_perplexity": 15.8452,
+      "mean_kl": 0.2101,
+      "mean_logit_mse": 0.42487,
+      "mean_logit_cosine": 0.963402,
+      "top1_match_rate": 0.75,
+      "top1_in_ref_top5_rate": 1.0
+    },
+    "decode": {
+      "mode": "resident_full",
+      "prefill_ms": 555.56,
+      "decode_mean_ms_per_token": 37.92,
+      "decode_median_ms_per_token": 37.74,
+      "decode_tokens_per_sec_mean": 26.371,
+      "decode_tokens_per_sec_median": 26.497,
+      "generated_text": "Explain briefly why Turing sm_75 supports INT8 dp4a and FP16 but lacks native BF16 tensor cores.\n\n<think>\n\n</think>\n\nTuring SM_75 supports **INT8 dp4a** and **FP16** because these formats are natively supported by the hardware's"
+    },
+    "peak_vram": {
+      "torch_allocated_mib": 1768.09,
+      "torch_max_allocated_mib": 2048.98,
+      "torch_reserved_mib": 2232.0,
+      "torch_max_reserved_mib": 2232.0,
+      "nvidia_smi_free_mib": 1517,
+      "nvidia_smi_used_mib": 2419,
+      "power_draw_w": 40.46,
+      "temperature_c": 61
+    }
+  },
+  "deltas_v4_minus_v3": {
+    "test_a_ppl_delta": -4.6916,
+    "test_a_kl_delta": -0.14516,
+    "test_a_logit_mse_delta": -0.33095,
+    "test_b_ppl_delta": -3.5368,
+    "test_b_kl_delta": -0.04937,
+    "test_b_logit_mse_delta": -0.26855
+  }
+}

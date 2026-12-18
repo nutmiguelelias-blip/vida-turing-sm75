@@ -1,0 +1,409 @@
+{
+  "guard": {
+    "mode": "streaming_guarded",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "total_vram_mib": 4095.69,
+    "nvidia_smi_free_mib": 3765,
+    "nvidia_smi_used_mib": 171,
+    "power_draw_w": 4.27,
+    "temperature_c": 49,
+    "pid_24432_active": false,
+    "per_process_fraction": 0.18,
+    "vram_cap_mib": 737.22
+  },
+  "self_checks": {
+    "B_inv_rel_err": 9.750872465019711e-08,
+    "synth_rel_l2_cd0": 0.132379,
+    "synth_rel_l2_cd2_hs1": 0.12834,
+    "synth_mse_gain_x": 1.0639,
+    "all_ok": true
+  },
+  "corpus": {
+    "packing": "clean_within_split_no_repeat",
+    "n_train_seqs": 112,
+    "n_val_seqs": 16,
+    "seq_len": 128,
+    "train_tokens": 14336,
+    "val_tokens": 2048,
+    "train_unique_pool_tokens": 17362,
+    "val_unique_pool_tokens": 2502,
+    "min_raw_passage_tokens": 100,
+    "median_raw_passage_tokens": 137,
+    "total_unique_corpus_tokens": 19738,
+    "leakage_check": {
+      "passages": 128,
+      "ngram_n": 4,
+      "official_prompts_checked": 4,
+      "heldout_prompts_checked": 16,
+      "overlaps_official": 0,
+      "overlaps_heldout": 0,
+      "leakage_free": true
+    }
+  },
+  "single_layer_ablation": {
+    "layer_00_linear_attention": [
+      {
+        "tag": "A_v3_zeroshot",
+        "train_rel_l2": 0.192736,
+        "val_rel_l2": 0.191459,
+        "val_cos": 0.98315,
+        "compress_s": 11.16,
+        "val_err_red_vs_v3_pct": 0.0,
+        "val_mse_gain_vs_v3_x": 1.0,
+        "val_mse_gain_vs_v40_x": 0.168
+      },
+      {
+        "tag": "v40_equiv_d0.50_cd0",
+        "damp_small": 0.5,
+        "damp_large": 0.5,
+        "cd_sweeps": 0,
+        "hessian_s1_polish": false,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.07393,
+        "val_rel_l2": 0.078503,
+        "val_cos": 0.998256,
+        "compress_s": 38.32,
+        "val_err_red_vs_v3_pct": 59.0,
+        "val_mse_gain_vs_v3_x": 5.948,
+        "val_mse_gain_vs_v40_x": 1.0
+      },
+      {
+        "tag": "d_adapt_0.10_0.20_cd0",
+        "damp_small": 0.1,
+        "damp_large": 0.2,
+        "cd_sweeps": 0,
+        "hessian_s1_polish": false,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.067164,
+        "val_rel_l2": 0.075471,
+        "val_cos": 0.99847,
+        "compress_s": 38.25,
+        "val_err_red_vs_v3_pct": 60.58,
+        "val_mse_gain_vs_v3_x": 6.436,
+        "val_mse_gain_vs_v40_x": 1.082
+      },
+      {
+        "tag": "d_adapt_0.05_0.15_cd0",
+        "damp_small": 0.05,
+        "damp_large": 0.15,
+        "cd_sweeps": 0,
+        "hessian_s1_polish": false,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.065299,
+        "val_rel_l2": 0.075167,
+        "val_cos": 0.998476,
+        "compress_s": 38.31,
+        "val_err_red_vs_v3_pct": 60.74,
+        "val_mse_gain_vs_v3_x": 6.488,
+        "val_mse_gain_vs_v40_x": 1.091
+      },
+      {
+        "tag": "d_adapt_0.15_0.30_cd0",
+        "damp_small": 0.15,
+        "damp_large": 0.3,
+        "cd_sweeps": 0,
+        "hessian_s1_polish": false,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.068607,
+        "val_rel_l2": 0.075804,
+        "val_cos": 0.998443,
+        "compress_s": 38.24,
+        "val_err_red_vs_v3_pct": 60.41,
+        "val_mse_gain_vs_v3_x": 6.379,
+        "val_mse_gain_vs_v40_x": 1.072
+      },
+      {
+        "tag": "d_adapt_0.10_0.20_cd1_hs1",
+        "damp_small": 0.1,
+        "damp_large": 0.2,
+        "cd_sweeps": 1,
+        "hessian_s1_polish": true,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.065371,
+        "val_rel_l2": 0.073952,
+        "val_cos": 0.998573,
+        "compress_s": 43.88,
+        "val_err_red_vs_v3_pct": 61.37,
+        "val_mse_gain_vs_v3_x": 6.703,
+        "val_mse_gain_vs_v40_x": 1.127
+      },
+      {
+        "tag": "d_adapt_0.10_0.20_cd2_hs1",
+        "damp_small": 0.1,
+        "damp_large": 0.2,
+        "cd_sweeps": 2,
+        "hessian_s1_polish": true,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.065113,
+        "val_rel_l2": 0.073899,
+        "val_cos": 0.998582,
+        "compress_s": 49.41,
+        "val_err_red_vs_v3_pct": 61.4,
+        "val_mse_gain_vs_v3_x": 6.712,
+        "val_mse_gain_vs_v40_x": 1.128
+      },
+      {
+        "tag": "d_adapt_0.15_0.30_cd2_hs1",
+        "damp_small": 0.15,
+        "damp_large": 0.3,
+        "cd_sweeps": 2,
+        "hessian_s1_polish": true,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.066539,
+        "val_rel_l2": 0.07399,
+        "val_cos": 0.998581,
+        "compress_s": 49.23,
+        "val_err_red_vs_v3_pct": 61.35,
+        "val_mse_gain_vs_v3_x": 6.696,
+        "val_mse_gain_vs_v40_x": 1.126
+      },
+      {
+        "tag": "d_adapt_0.05_0.15_cd2_hs1",
+        "damp_small": 0.05,
+        "damp_large": 0.15,
+        "cd_sweeps": 2,
+        "hessian_s1_polish": true,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.06348,
+        "val_rel_l2": 0.073578,
+        "val_cos": 0.998601,
+        "compress_s": 49.4,
+        "val_err_red_vs_v3_pct": 61.57,
+        "val_mse_gain_vs_v3_x": 6.771,
+        "val_mse_gain_vs_v40_x": 1.138
+      },
+      {
+        "tag": "smooth_d0.10_0.20_cd2_hs1",
+        "damp_small": 0.1,
+        "damp_large": 0.2,
+        "cd_sweeps": 2,
+        "hessian_s1_polish": true,
+        "use_smooth_norm": true,
+        "train_rel_l2": 0.065213,
+        "val_rel_l2": 0.073848,
+        "val_cos": 0.998582,
+        "compress_s": 59.4,
+        "val_err_red_vs_v3_pct": 61.43,
+        "val_mse_gain_vs_v3_x": 6.722,
+        "val_mse_gain_vs_v40_x": 1.13
+      }
+    ],
+    "layer_03_full_attention": [
+      {
+        "tag": "A_v3_zeroshot",
+        "train_rel_l2": 0.126437,
+        "val_rel_l2": 0.126341,
+        "val_cos": 0.99262,
+        "compress_s": 10.59,
+        "val_err_red_vs_v3_pct": 0.0,
+        "val_mse_gain_vs_v3_x": 1.0,
+        "val_mse_gain_vs_v40_x": 0.499
+      },
+      {
+        "tag": "v40_equiv_d0.50_cd0",
+        "damp_small": 0.5,
+        "damp_large": 0.5,
+        "cd_sweeps": 0,
+        "hessian_s1_polish": false,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.078279,
+        "val_rel_l2": 0.089238,
+        "val_cos": 0.996613,
+        "compress_s": 38.01,
+        "val_err_red_vs_v3_pct": 29.37,
+        "val_mse_gain_vs_v3_x": 2.004,
+        "val_mse_gain_vs_v40_x": 1.0
+      },
+      {
+        "tag": "d_adapt_0.10_0.20_cd0",
+        "damp_small": 0.1,
+        "damp_large": 0.2,
+        "cd_sweeps": 0,
+        "hessian_s1_polish": false,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.07329,
+        "val_rel_l2": 0.088988,
+        "val_cos": 0.996627,
+        "compress_s": 37.72,
+        "val_err_red_vs_v3_pct": 29.57,
+        "val_mse_gain_vs_v3_x": 2.016,
+        "val_mse_gain_vs_v40_x": 1.006
+      },
+      {
+        "tag": "d_adapt_0.05_0.15_cd0",
+        "damp_small": 0.05,
+        "damp_large": 0.15,
+        "cd_sweeps": 0,
+        "hessian_s1_polish": false,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.072323,
+        "val_rel_l2": 0.08949,
+        "val_cos": 0.996584,
+        "compress_s": 37.71,
+        "val_err_red_vs_v3_pct": 29.17,
+        "val_mse_gain_vs_v3_x": 1.993,
+        "val_mse_gain_vs_v40_x": 0.994
+      },
+      {
+        "tag": "d_adapt_0.15_0.30_cd0",
+        "damp_small": 0.15,
+        "damp_large": 0.3,
+        "cd_sweeps": 0,
+        "hessian_s1_polish": false,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.074382,
+        "val_rel_l2": 0.088686,
+        "val_cos": 0.99666,
+        "compress_s": 37.59,
+        "val_err_red_vs_v3_pct": 29.8,
+        "val_mse_gain_vs_v3_x": 2.029,
+        "val_mse_gain_vs_v40_x": 1.012
+      },
+      {
+        "tag": "d_adapt_0.10_0.20_cd1_hs1",
+        "damp_small": 0.1,
+        "damp_large": 0.2,
+        "cd_sweeps": 1,
+        "hessian_s1_polish": true,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.071735,
+        "val_rel_l2": 0.087774,
+        "val_cos": 0.996738,
+        "compress_s": 43.99,
+        "val_err_red_vs_v3_pct": 30.53,
+        "val_mse_gain_vs_v3_x": 2.072,
+        "val_mse_gain_vs_v40_x": 1.034
+      },
+      {
+        "tag": "d_adapt_0.10_0.20_cd2_hs1",
+        "damp_small": 0.1,
+        "damp_large": 0.2,
+        "cd_sweeps": 2,
+        "hessian_s1_polish": true,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.071423,
+        "val_rel_l2": 0.087281,
+        "val_cos": 0.996779,
+        "compress_s": 49.7,
+        "val_err_red_vs_v3_pct": 30.92,
+        "val_mse_gain_vs_v3_x": 2.095,
+        "val_mse_gain_vs_v40_x": 1.045
+      },
+      {
+        "tag": "d_adapt_0.15_0.30_cd2_hs1",
+        "damp_small": 0.15,
+        "damp_large": 0.3,
+        "cd_sweeps": 2,
+        "hessian_s1_polish": true,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.072492,
+        "val_rel_l2": 0.086806,
+        "val_cos": 0.996821,
+        "compress_s": 50.26,
+        "val_err_red_vs_v3_pct": 31.29,
+        "val_mse_gain_vs_v3_x": 2.118,
+        "val_mse_gain_vs_v40_x": 1.057
+      },
+      {
+        "tag": "d_adapt_0.05_0.15_cd2_hs1",
+        "damp_small": 0.05,
+        "damp_large": 0.15,
+        "cd_sweeps": 2,
+        "hessian_s1_polish": true,
+        "use_smooth_norm": false,
+        "train_rel_l2": 0.070623,
+        "val_rel_l2": 0.088001,
+        "val_cos": 0.996712,
+        "compress_s": 50.42,
+        "val_err_red_vs_v3_pct": 30.35,
+        "val_mse_gain_vs_v3_x": 2.061,
+        "val_mse_gain_vs_v40_x": 1.028
+      },
+      {
+        "tag": "smooth_d0.10_0.20_cd2_hs1",
+        "damp_small": 0.1,
+        "damp_large": 0.2,
+        "cd_sweeps": 2,
+        "hessian_s1_polish": true,
+        "use_smooth_norm": true,
+        "train_rel_l2": 0.071481,
+        "val_rel_l2": 0.087787,
+        "val_cos": 0.996734,
+        "compress_s": 60.48,
+        "val_err_red_vs_v3_pct": 30.52,
+        "val_mse_gain_vs_v3_x": 2.071,
+        "val_mse_gain_vs_v40_x": 1.033
+      }
+    ]
+  },
+  "cumulative_4layer_propagation": {
+    "quant": {
+      "per_layer_cum_val_rel_l2": [
+        0.07399,
+        0.104594,
+        0.153492,
+        0.155648
+      ],
+      "after_L3_cum_val_rel_l2": 0.155648,
+      "after_L3_cum_val_cos": 0.988515,
+      "elapsed_s": 252.39
+    },
+    "mix_0.5": {
+      "per_layer_cum_val_rel_l2": [
+        0.07399,
+        0.104674,
+        0.153528,
+        0.155528
+      ],
+      "after_L3_cum_val_rel_l2": 0.155528,
+      "after_L3_cum_val_cos": 0.988546,
+      "elapsed_s": 251.78
+    },
+    "qep_0.5": {
+      "per_layer_cum_val_rel_l2": [
+        0.07399,
+        0.103557,
+        0.155312,
+        0.160816
+      ],
+      "after_L3_cum_val_rel_l2": 0.160816,
+      "after_L3_cum_val_cos": 0.988099,
+      "elapsed_s": 329.31
+    },
+    "bf16": {
+      "per_layer_cum_val_rel_l2": [
+        0.07399,
+        0.104696,
+        0.15368,
+        0.155882
+      ],
+      "after_L3_cum_val_rel_l2": 0.155882,
+      "after_L3_cum_val_cos": 0.988489,
+      "elapsed_s": 251.71
+    }
+  },
+  "best_single_layer_config": {
+    "tag": "d_adapt_0.15_0.30_cd2_hs1",
+    "damp_small": 0.15,
+    "damp_large": 0.3,
+    "cd_sweeps": 2,
+    "hessian_s1_polish": true,
+    "use_smooth_norm": false,
+    "l0_val_rel_l2": 0.07399,
+    "l3_val_rel_l2": 0.086806
+  },
+  "peak_vram": {
+    "torch_allocated_mib": 8.38,
+    "torch_max_allocated_mib": 507.89,
+    "torch_reserved_mib": 24.0,
+    "torch_max_reserved_mib": 706.0,
+    "nvidia_smi_free_mib": 3632,
+    "nvidia_smi_used_mib": 304,
+    "power_draw_w": 22.22,
+    "temperature_c": 67
+  }
+}

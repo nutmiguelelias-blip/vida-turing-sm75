@@ -1,0 +1,26 @@
+{
+  "layer_00_linear_attention": {
+    "prefill_rel_l2": 0.000423,
+    "decode_5steps_rel_l2": [
+      0.000353,
+      0.000375,
+      0.000354,
+      0.000602,
+      0.000317
+    ],
+    "max_decode_rel_l2": 0.000602,
+    "parity_ok": true
+  },
+  "layer_03_full_attention": {
+    "prefill_rel_l2": 0.000806,
+    "decode_5steps_rel_l2": [
+      0.000818,
+      0.000736,
+      0.000702,
+      0.000735,
+      0.000722
+    ],
+    "max_decode_rel_l2": 0.000818,
+    "parity_ok": true
+  }
+}
