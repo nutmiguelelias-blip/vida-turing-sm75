@@ -615,7 +615,12 @@ def load_layer_v2_to_gpu(layer_mod: nn.Module, layer_dict: dict, device: torch.d
 # =============================================================================
 
 
-def compress_embed_int4(vida_dir: str) -> dict:
+def compress_embed_int4(vida_dir: str, *, standalone: bool = False) -> dict:
+    if standalone:
+        # La preparación para C11 solo necesita la tabla INT4, sin el informe histórico de v1.
+        os.makedirs(vida_dir, exist_ok=True)
+        if os.path.lexists(os.path.join(vida_dir, "embed_and_norm_int4.pt")):
+            raise FileExistsError("INT4 embedding already exists. Use a fresh directory.")
     guard = init_guarded_cuda(verbose=True)
     dev = torch.device("cuda:0")
     snapshot_dir, cfg, idx = _load_qwen35_index_and_config()
@@ -693,6 +698,11 @@ def compress_embed_int4(vida_dir: str) -> dict:
     }
     norm_entry = {"format": "raw", "tensor": norm_ten, "total_bytes": norm_ten.numel() * 2}
     out_path = os.path.join(vida_dir, "embed_and_norm_int4.pt")
+    if standalone:
+        with open(out_path, "xb") as stream:
+            torch.save({emb_key: embed_mod, norm_key: norm_entry}, stream)
+        return {"saved_path": out_path, "embed_int4_bytes": total_b,
+                "kernel_parity_rel_l2": round(rel_l2, 6)}
     torch.save({emb_key: embed_mod, norm_key: norm_entry}, out_path)
 
     # Contabilidad combinada v2 usando manifest.json existente
@@ -1249,6 +1259,7 @@ def main():
     parser.add_argument("--vida-dir", default=os.path.join(WORKSPACE_DIR, "compressed_qwen35_4b", "vida"))
     parser.add_argument("--max-new-tokens", type=int, default=32)
     parser.add_argument("--int3-embed", action="store_true", help="Evaluar v2 manteniendo embed INT3 original")
+    parser.add_argument("--standalone", action="store_true", help="Crear solo la tabla INT4 para calibrar sin un modelo v1")
     parser.add_argument("--force-streaming", action="store_true", help="Forzar streaming_guarded <= 730 MiB")
     args = parser.parse_args()
 
@@ -1258,6 +1269,12 @@ def main():
         "Write a concise Python function using PyTorch to compute cosine similarity between two tensors:",
         "The capital of France is Paris, and the main physical bottleneck when streaming 4B LLM weights over PCIe Gen3 is",
     ]
+
+    if args.standalone:
+        if args.action != "compress-embed-int4":
+            parser.error("--standalone requires compress-embed-int4")
+        print(json.dumps(compress_embed_int4(args.vida_dir, standalone=True), indent=2))
+        return
 
     if args.action in ("compress-embed-int4", "all"):
         res_c = compress_embed_int4(args.vida_dir)

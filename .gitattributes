@@ -1,0 +1,7 @@
+native_c/*.cmd text eol=crlf
+native_c/*.c text eol=lf
+native_c/*.h text eol=lf
+native_c/*.cu text eol=lf
+native_c/*.py text eol=lf
+artifacts/v0.5.0/*.json -text
+artifacts/v0.5.0/*.txt text eol=lf

@@ -794,8 +794,10 @@ def _choose_lora_rank(M: int, K: int, target_bpw: float = 3.25) -> int:
 
 
 def _load_qwen35_index_and_config() -> tuple[str, dict, dict]:
-    cfg_path = hf_hub_download("Qwen/Qwen3.5-4B", "config.json", local_files_only=True)
-    idx_path = hf_hub_download("Qwen/Qwen3.5-4B", "model.safetensors.index.json", local_files_only=True)
+    # Una revisión explícita permite usar la misma instantánea en una instalación nueva.
+    revision = os.environ.get("VIDA_QWEN_REVISION", "main")
+    cfg_path = hf_hub_download("Qwen/Qwen3.5-4B", "config.json", revision=revision, local_files_only=True)
+    idx_path = hf_hub_download("Qwen/Qwen3.5-4B", "model.safetensors.index.json", revision=revision, local_files_only=True)
     snapshot_dir = os.path.dirname(cfg_path)
     with open(cfg_path, "r", encoding="utf-8") as f:
         cfg = json.load(f)

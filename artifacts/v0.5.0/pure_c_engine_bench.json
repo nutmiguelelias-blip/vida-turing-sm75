@@ -1,0 +1,53 @@
+{
+  "engine": "vida_qwen35.exe (Pure C11 + Win32 mmap + CUDA Graphs + nvcuda.dll, ZERO Python/PyTorch/cuBLAS)",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "cuda_graphs_enabled": true,
+  "bpe_parity": {
+    "prompts_tested": 16,
+    "prompts_exact": 16,
+    "total_token_mismatches": 0,
+    "pass_c2": true
+  },
+  "load": {
+    "weights_bytes": 1774961664,
+    "mmap_ms": 0.14,
+    "h2d_ms": 967.61,
+    "graph_build_ms": 6.67,
+    "total_load_ms": 1352.71,
+    "total_load_s": 1.3527
+  },
+  "test_a_parity": {
+    "pred_tokens": 89,
+    "c_mean_nll": 3.718558,
+    "ref_mean_nll": 3.718764,
+    "c_perplexity": 41.2050,
+    "ref_perplexity": 41.2134,
+    "c_tok_weighted_perplexity": 47.6542,
+    "mean_last_logit_cosine": 0.999997,
+    "min_last_logit_cosine": 0.999993,
+    "last_argmax_matches": 4,
+    "per_prompt": [
+      {"idx": 0, "c_nll": 4.747566, "ref_nll": 4.747567, "last_cosine": 0.999993, "c_argmax": 271, "ref_argmax": 271},
+      {"idx": 1, "c_nll": 3.359861, "ref_nll": 3.360741, "last_cosine": 0.999999, "c_argmax": 1649, "ref_argmax": 1649},
+      {"idx": 2, "c_nll": 2.576405, "ref_nll": 2.574630, "last_cosine": 0.999999, "c_argmax": 1510, "ref_argmax": 1510},
+      {"idx": 3, "c_nll": 4.190401, "ref_nll": 4.192118, "last_cosine": 0.999999, "c_argmax": 279, "ref_argmax": 279}
+    ],
+    "pass_c3": true
+  },
+  "decode_benchmark": {
+    "prompt_tokens": 28,
+    "prefill_ms": 672.40,
+    "generated_tokens": 36,
+    "mean_ms_per_tok": 27.245,
+    "median_ms_per_tok": 27.242,
+    "mean_tok_s": 36.70,
+    "median_tok_s": 36.71,
+    "vram_used_mib": 1822,
+    "vram_allocated_mib": 1806,
+    "vram_wddm_system_used_mib": 2624,
+    "vram_free_mib": 1470,
+    "vram_total_mib": 4095,
+    "pass_c4": true
+  },
+  "all_gates_pass": true
+}

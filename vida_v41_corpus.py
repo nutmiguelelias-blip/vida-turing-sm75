@@ -1559,10 +1559,15 @@ def build_v41_calibration_batches(
     anti-leakage doble (contra los 4 prompts oficiales + 16 pasajes held-out del auditor).
     Usa estratificacion determinista (2 pasajes de cada uno de los 8 dominios para val interna).
     """
-    assert os.path.exists(heldout_cache_path), f"Falta {heldout_cache_path}"
-    ho_cache = torch.load(heldout_cache_path, map_location="cpu", weights_only=False)
-    ho_prompts = list(ho_cache["prompts"])
-    del ho_cache
+    if os.path.isfile(heldout_cache_path):
+        ho_cache = torch.load(heldout_cache_path, map_location="cpu", weights_only=False)
+        ho_prompts = list(ho_cache["prompts"])
+        del ho_cache
+    else:
+        # Esta comprobación solo compara textos. El auditor ya publica los 16 originales.
+        from audit_vida_v04 import HELDOUT_BENCHMARK
+        ho_prompts = [item["text"] for item in HELDOUT_BENCHMARK]
+        assert len(ho_prompts) == 16
 
     leak_chk = verify_dual_zero_leakage(ALL_128_PASSAGES, official_prompts, ho_prompts, ngram_n=4)
     assert len(ALL_128_PASSAGES) == 128

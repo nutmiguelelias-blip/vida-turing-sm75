@@ -1626,6 +1626,8 @@ def main():
     if args.action == "ablate-v41":
         ablate_v41()
     elif args.action == "compress-v41":
+        if os.path.exists(args.out_dir) and os.listdir(args.out_dir):
+            parser.error("Preserving the existing checkpoint. Choose an empty --out-dir.")
         compress_qwen35_v41(
             out_dir=args.out_dir,
             damp_small=args.damp_small,

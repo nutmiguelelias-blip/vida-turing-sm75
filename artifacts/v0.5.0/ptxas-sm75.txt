@@ -1,0 +1,17 @@
+NVRTC 12.9, ptxas 12.9.86, sm_75, -O3 -v
+Kernel                                  Regs  Stack  SpSt  SpLd   Smem  Cmem0   Status
+--------------------------------------------------------------------------------------
+fwht_256_sm75                             22      0     0     0      0    376       OK
+vida_e2b_gemv_v3_sm75                     46      0     0     0    256    408       OK
+vida_int4_gemv_v2_sm75                    46      0     0     0      0    392       OK
+qwen35_rmsnorm_sm75                       13      0     0     0     32    384       OK
+qwen35_silu_mul_sm75                      14      0     0     0      0    380       OK
+qwen35_conv1d_silu_update_sm75            26      0     0     0      0    392       OK
+qwen35_gated_delta_norm_decode_sm75       29      0     0     0   1048    440       OK
+qwen35_int4_embed_lookup_sm75             20      0     0     0      0    388       OK
+qwen35_fp16_gemv_sm75                     56      0     0     0      0    384       OK
+qwen35_add_inplace_f16_sm75               10      0     0     0      0    372       OK
+qwen35_full_attn_prep_rope_kv_sm75        20      0     0     0   1056    452       OK
+qwen35_full_attn_gqa_gate_sm75            30      0     0     0     36    412       OK
+qwen35_argmax_f16_sm75                    30      0     0     0     64    380       OK
+[build] PASS: All 13/13 kernels verified 0 stack frame, 0 spill stores, 0 spill loads.

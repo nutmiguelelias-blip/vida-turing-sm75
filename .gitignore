@@ -15,6 +15,14 @@ compressed_qwen35_4b/
 *.safetensors
 *.npy
 *.npz
+*.vidac
+*.vidatok
+*.gguf
+native_c/golden_parity.json
+bin/*.exe
+artifacts/local-*.json
+artifacts/pure_c_engine_bench.json
+kernels/*.meta.json
 
 # Compiled binaries and compiler cache (reproducible from .cu and .c sources)
 kernels/cache/
