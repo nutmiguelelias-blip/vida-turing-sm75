@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "vida-turing-sm75"
 version = "0.5.0"
 description = "VIDA-Turing compression, calibration and Python reference tools for the native C11 and CUDA inference engine"
 readme = "README.md"
-license = "Apache-2.0"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE", "LICENSE-Apache-2.0-previous.txt", "NOTICE"]
 requires-python = ">=3.11"
 authors = [
     { name = "Miguel Elías Flores (Co-Creator & Orchestrator)" },

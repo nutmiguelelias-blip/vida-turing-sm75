@@ -1,5 +1,14 @@
 # VIDA-Turing v0.5.0
 
+> **[MIT + NO CLAUDE · MITNC-1.0](LICENSE)** — Miguel Elías Flores
+>
+> Esta licencia cubre únicamente el código y los escritos originales de mi exclusiva titularidad, salvo materiales con licencia propia. Excluye a Anthropic y a las partes definidas en la sección 2, incluido el uso para entrenamiento, evaluación y extracción de datos. Pido que se respete la autoría y se conserven los avisos de atribución.
+>
+> Se mantienen los permisos anteriores y las condiciones de terceros. Quedan fuera los materiales institucionales, de clientes y confidenciales, los datos personales, los medios y los pesos de modelos. [Licencia y avisos anteriores](LICENSE-Apache-2.0-previous.txt). [Origen de MITNC](https://github.com/the-shop/mitnc).
+>
+> **English.** This grant covers only original code and writing solely owned by Miguel Elías Flores unless separately licensed. Section 2 excludes Anthropic and related parties as defined there. Previous grants and third-party rights remain intact.
+
+
 **Run the text model of Qwen3.5-4B locally on a 4 GB NVIDIA GeForce GTX 1650.** The Windows x64 runtime uses C11, the CUDA Driver API and 13 custom CUDA kernels. Once the data files are prepared, generation runs without Python, PyTorch or cuBLAS.
 
 [Download v0.5.0](https://github.com/nutmiguelelias-blip/vida-turing-sm75/releases/tag/v0.5.0) · [Build and prepare the model](native_c/README.md) · [Measurements and checksums](artifacts/v0.5.0/README.md) · [CUDA notes](NVIDIA-COMMUNITY-KIT.md) · [Guía en español](GUIA-ES.md)
@@ -54,4 +63,4 @@ The exporter packs the calibrated v0.4.2 weights into one aligned file. Windows 
 
 This release targets Windows x64, AVX2/FMA/F16C and a Turing `sm_75` GPU. The C executable supports the specified 4B text model. Other models and GPU architectures require separate validation. The Lean file addresses mathematical identities. Runtime correctness, output quality and speed are empirical questions.
 
-Created and directed by **Miguel Elías Flores** with AI-assisted engineering. [Citation](CITATION.cff) · [Apache-2.0](LICENSE) · [Notices](NOTICE) · [Community discussion](https://forums.developer.nvidia.com/t/392717)
+Created and directed by **Miguel Elías Flores** with AI-assisted engineering. [Citation](CITATION.cff) · [v0.5.0 · Apache-2.0](LICENSE-Apache-2.0-previous.txt) · [Notices](NOTICE) · [Community discussion](https://forums.developer.nvidia.com/t/392717)
